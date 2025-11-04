@@ -1,0 +1,1093 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Agendamentos - Agendamento+</title>
+  
+  <!-- Meta tags para PWA e responsividade -->
+  <meta name="theme-color" content="#007bff">
+  <meta name="apple-mobile-web-app-status-bar-style" content="#007bff">
+  <meta name="msapplication-navbutton-color" content="#007bff">
+  
+  <!-- CSS do Header -->
+  <link rel="stylesheet" href="header.css">
+  
+  <style>
+    /* ========================
+       TEMA CLARO/ESCURO - OTIMIZADO
+    ======================== */
+    :root {
+      --bg-color: #f4f4f4;
+      --text-color: #333;
+      --card-bg: #fff;
+      --primary-color: #007bff;
+      --secondary-color: #6c757d;
+      --success-color: #28a745;
+      --warning-color: #ffc107;
+      --danger-color: #dc3545;
+      --info-color: #17a2b8;
+      --shadow: 0 2px 10px rgba(0,0,0,0.1);
+      --border-radius: 12px;
+      --transition: all 0.3s ease;
+    }
+    
+    [data-theme="dark"] {
+      --bg-color: #1e1e1e;
+      --text-color: #f4f4f4;
+      --card-bg: #2a2a2a;
+      --primary-color: #0d6efd;
+      --secondary-color: #5a6268;
+      --success-color: #218838;
+      --warning-color: #e0a800;
+      --danger-color: #c82333;
+      --info-color: #138496;
+      --shadow: 0 2px 10px rgba(0,0,0,0.3);
+    }
+
+    /* ========================
+       RESET E BASE RESPONSIVA
+    ======================== */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Segoe UI', Arial, sans-serif;
+      background-color: var(--bg-color);
+      color: var(--text-color);
+      line-height: 1.6;
+      transition: var(--transition);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .container {
+      width: 90%;
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 1rem;
+    }
+
+    /* ========================
+       MAIN CONTENT RESPONSIVO
+    ======================== */
+    .main-content {
+      flex: 1;
+      padding: 2rem 0;
+    }
+
+    .section {
+      background: var(--card-bg);
+      padding: clamp(1.5rem, 4vw, 2rem);
+      border-radius: var(--border-radius);
+      box-shadow: var(--shadow);
+      margin-bottom: 1.5rem;
+    }
+
+    .section-title {
+      text-align: center;
+      margin-bottom: 2rem;
+      font-size: clamp(1.5rem, 5vw, 2rem);
+      color: var(--text-color);
+      font-weight: 700;
+    }
+
+    /* ========================
+       PAGE HEADER
+    ======================== */
+    .page-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 2rem;
+      flex-wrap: wrap;
+      gap: 1rem;
+    }
+
+    /* ========================
+       BOTÕES
+    ======================== */
+    .btn {
+      padding: clamp(0.875rem, 2.5vw, 1rem) clamp(1rem, 3vw, 1.25rem);
+      border: none;
+      border-radius: var(--border-radius);
+      font-size: clamp(0.875rem, 2.5vw, 1rem);
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      text-decoration: none;
+      display: inline-block;
+      text-align: center;
+    }
+
+    .btn-primary {
+      background-color: var(--primary-color);
+      color: white;
+    }
+
+    .btn-success {
+      background-color: var(--success-color);
+      color: white;
+    }
+
+    .btn-secondary {
+      background-color: var(--secondary-color);
+      color: white;
+    }
+
+    .btn-danger {
+      background-color: var(--danger-color);
+      color: white;
+    }
+
+    .btn-warning {
+      background-color: var(--warning-color);
+      color: black;
+    }
+
+    .btn-sm {
+      padding: clamp(0.5rem, 1.5vw, 0.75rem) clamp(0.75rem, 2vw, 1rem);
+      font-size: clamp(0.75rem, 2vw, 0.875rem);
+    }
+
+    .btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+      opacity: 0.9;
+    }
+
+    /* ========================
+       ESTATÍSTICAS
+    ======================== */
+    .agendamentos-stats {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(100%, 200px), 1fr));
+      gap: 1.5rem;
+      margin-bottom: 2rem;
+    }
+
+    .stat-card {
+      background: var(--card-bg);
+      padding: clamp(1.25rem, 3vw, 1.5rem);
+      border-radius: var(--border-radius);
+      text-align: center;
+      box-shadow: var(--shadow);
+      border-left: 5px solid;
+      transition: transform 0.3s ease;
+      min-height: 120px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+
+    .stat-card:hover {
+      transform: translateY(-5px);
+    }
+
+    .stat-card.primary {
+      border-left-color: var(--primary-color);
+    }
+
+    .stat-card.success {
+      border-left-color: var(--success-color);
+    }
+
+    .stat-card.warning {
+      border-left-color: var(--warning-color);
+    }
+
+    .stat-card.danger {
+      border-left-color: var(--danger-color);
+    }
+
+    .stat-value {
+      font-size: clamp(1.75rem, 5vw, 2.5rem);
+      font-weight: 700;
+      margin: 0;
+      color: var(--text-color);
+      line-height: 1.2;
+    }
+
+    .stat-label {
+      font-size: clamp(0.8rem, 2.5vw, 0.95rem);
+      color: var(--secondary-color);
+      margin: 0.5rem 0 0 0;
+      line-height: 1.3;
+    }
+
+    /* ========================
+       FILTROS RESPONSIVOS
+    ======================== */
+    .filters-container {
+      background: var(--card-bg);
+      padding: clamp(1.25rem, 3vw, 1.5rem);
+      border-radius: var(--border-radius);
+      box-shadow: var(--shadow);
+      margin-bottom: 1.5rem;
+    }
+
+    .filters-row {
+      display: flex;
+      gap: clamp(0.75rem, 2vw, 1rem);
+      flex-wrap: wrap;
+      align-items: end;
+    }
+
+    .filter-group {
+      flex: 1;
+      min-width: min(200px, 100%);
+    }
+
+    .form-label {
+      display: block;
+      margin-bottom: clamp(0.5rem, 1.5vw, 0.75rem);
+      font-weight: 600;
+      color: var(--text-color);
+      font-size: clamp(0.875rem, 2.5vw, 1rem);
+    }
+
+    .form-control {
+      width: 100%;
+      padding: clamp(0.75rem, 2vw, 1rem);
+      border-radius: var(--border-radius);
+      border: 2px solid #ddd;
+      font-size: clamp(0.875rem, 2.5vw, 1rem);
+      background: var(--card-bg);
+      color: var(--text-color);
+      transition: all 0.3s ease;
+    }
+
+    .form-control:focus {
+      outline: none;
+      border-color: var(--primary-color);
+      box-shadow: 0 0 0 3px rgba(0,123,255,0.1);
+    }
+
+    /* ========================
+       TABELA RESPONSIVA
+    ======================== */
+    .table-responsive {
+      overflow-x: auto;
+      margin-top: 1.5rem;
+      border-radius: var(--border-radius);
+      box-shadow: var(--shadow);
+    }
+
+    .table {
+      width: 100%;
+      border-collapse: collapse;
+      min-width: 600px;
+    }
+
+    .table th,
+    .table td {
+      padding: clamp(0.75rem, 2vw, 1rem);
+      text-align: left;
+      border-bottom: 1px solid #ddd;
+      font-size: clamp(0.8rem, 2.5vw, 0.9rem);
+    }
+
+    [data-theme="dark"] .table th,
+    [data-theme="dark"] .table td {
+      border-bottom-color: #444;
+    }
+
+    .table th {
+      background-color: var(--primary-color);
+      color: white;
+      font-weight: 600;
+      position: sticky;
+      top: 0;
+      white-space: nowrap;
+    }
+
+    .table-striped tbody tr:nth-child(even) {
+      background-color: rgba(0,0,0,0.03);
+    }
+
+    [data-theme="dark"] .table-striped tbody tr:nth-child(even) {
+      background-color: rgba(255,255,255,0.05);
+    }
+
+    .table tbody tr:hover {
+      background-color: rgba(0,123,255,0.08);
+    }
+
+    .status-badge {
+      padding: 0.25rem 0.75rem;
+      border-radius: 20px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      text-transform: uppercase;
+    }
+
+    .status-confirmado {
+      background-color: var(--success-color);
+      color: white;
+    }
+
+    .status-pendente {
+      background-color: var(--warning-color);
+      color: black;
+    }
+
+    .status-cancelado {
+      background-color: var(--danger-color);
+      color: white;
+    }
+
+    .actions-cell {
+      display: flex;
+      gap: clamp(0.5rem, 1.5vw, 0.75rem);
+      flex-wrap: wrap;
+    }
+
+    /* ========================
+       MODAL
+    ======================== */
+    .modal {
+      display: none;
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(0,0,0,0.5);
+      z-index: 1000;
+      justify-content: center;
+      align-items: center;
+      padding: clamp(1rem, 3vw, 1.5rem);
+    }
+
+    .modal-content {
+      background: var(--card-bg);
+      padding: clamp(1.5rem, 4vw, 2rem);
+      border-radius: var(--border-radius);
+      width: 100%;
+      max-width: min(600px, 95vw);
+      max-height: 90vh;
+      overflow-y: auto;
+      position: relative;
+      box-shadow: 0 8px 30px rgba(0,0,0,0.3);
+    }
+
+    .modal-close {
+      position: absolute;
+      top: clamp(0.75rem, 2vw, 1rem);
+      right: clamp(0.75rem, 2vw, 1rem);
+      background: none;
+      border: none;
+      font-size: clamp(1.25rem, 4vw, 1.5rem);
+      cursor: pointer;
+      color: var(--text-color);
+      padding: 0.25rem;
+    }
+
+    .form-group {
+      margin-bottom: clamp(1rem, 3vw, 1.25rem);
+    }
+
+    .form-actions {
+      display: flex;
+      gap: clamp(0.5rem, 1.5vw, 0.75rem);
+      justify-content: flex-end;
+      margin-top: clamp(1.5rem, 4vw, 2rem);
+      flex-wrap: wrap;
+    }
+
+    /* ========================
+       FOOTER RESPONSIVO
+    ======================== */
+    .footer {
+      background: var(--card-bg);
+      padding: 2rem 0 1rem;
+      text-align: center;
+      font-size: clamp(0.8rem, 2.5vw, 0.9rem);
+      margin-top: auto;
+      width: 100%;
+      box-shadow: 0 -2px 5px rgba(0,0,0,0.1);
+    }
+
+    .footer-content {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 1.5rem;
+      margin-bottom: 1.5rem;
+    }
+
+    @media (min-width: 768px) {
+      .footer-content {
+        grid-template-columns: 1fr auto auto;
+        align-items: center;
+        text-align: left;
+      }
+    }
+
+    .footer-brand {
+      text-align: center;
+    }
+
+    @media (min-width: 768px) {
+      .footer-brand {
+        text-align: left;
+      }
+    }
+
+    .footer-nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1rem;
+      justify-content: center;
+    }
+
+    @media (min-width: 768px) {
+      .footer-nav {
+        justify-content: flex-start;
+      }
+    }
+
+    .footer-social {
+      display: flex;
+      gap: 1rem;
+      justify-content: center;
+    }
+
+    @media (min-width: 768px) {
+      .footer-social {
+        justify-content: flex-end;
+      }
+    }
+
+    .footer-nav a,
+    .footer-social a {
+      color: var(--primary-color);
+      text-decoration: none;
+      transition: color 0.3s ease;
+      font-weight: 500;
+    }
+
+    .footer-nav a:hover,
+    .footer-social a:hover {
+      text-decoration: underline;
+      color: #0056b3;
+    }
+
+    .footer-copy {
+      margin-top: 1.5rem;
+      padding-top: 1.5rem;
+      border-top: 1px solid #ddd;
+      color: var(--secondary-color);
+    }
+
+    [data-theme="dark"] .footer-copy {
+      border-top-color: #444;
+    }
+
+    /* ========================
+       PRELOADER OTIMIZADO
+    ======================== */
+    #preloader {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background-color: var(--bg-color);
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      z-index: 9999;
+      transition: opacity 0.3s ease, visibility 0.3s ease;
+    }
+
+    #preloader.hidden {
+      opacity: 0;
+      visibility: hidden;
+    }
+
+    .preloader-logo {
+      font-size: clamp(1.5rem, 8vw, 2.5rem);
+      font-weight: 700;
+      color: var(--primary-color);
+      animation: pulse 1.2s infinite ease-in-out;
+      margin-bottom: 1rem;
+    }
+
+    .preloader-text {
+      color: var(--secondary-color);
+      font-size: clamp(0.9rem, 3vw, 1rem);
+      text-align: center;
+    }
+
+    @keyframes pulse {
+      0%, 100% { 
+        opacity: 0.7; 
+        transform: scale(1); 
+      }
+      50% { 
+        opacity: 1; 
+        transform: scale(1.05); 
+      }
+    }
+
+    /* ========================
+       BREAKPOINTS ESPECÍFICOS
+    ======================== */
+    
+    /* Mobile Small (até 360px) */
+    @media (max-width: 360px) {
+      .container {
+        width: 95%;
+        padding: 0 0.5rem;
+      }
+      
+      .section {
+        padding: 1.25rem;
+        margin-bottom: 1rem;
+      }
+      
+      .agendamentos-stats {
+        gap: 1rem;
+      }
+      
+      .stat-card {
+        padding: 1rem;
+        min-height: 100px;
+      }
+      
+      .filters-row {
+        gap: 0.75rem;
+      }
+      
+      .actions-cell {
+        flex-direction: column;
+      }
+      
+      .btn-sm {
+        width: 100%;
+      }
+    }
+
+    /* Mobile (até 480px) */
+    @media (max-width: 480px) {
+      .page-header {
+        flex-direction: column;
+        align-items: stretch;
+      }
+      
+      .btn {
+        width: 100%;
+      }
+      
+      .filters-row {
+        flex-direction: column;
+      }
+      
+      .filter-group {
+        min-width: 100%;
+      }
+    }
+
+    /* Tablet (768px a 1024px) */
+    @media (min-width: 768px) and (max-width: 1024px) {
+      .agendamentos-stats {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    /* Desktop (acima de 1024px) */
+    @media (min-width: 1024px) {
+      .agendamentos-stats {
+        grid-template-columns: repeat(4, 1fr);
+      }
+    }
+
+    /* ========================
+       ACESSIBILIDADE
+    ======================== */
+    @media (prefers-reduced-motion: reduce) {
+      * {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+      }
+    }
+
+    .sr-only {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      margin: -1px;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+      white-space: nowrap;
+      border: 0;
+    }
+
+    /* Foco visível para acessibilidade */
+    .btn:focus-visible,
+    .form-control:focus-visible,
+    .modal-close:focus-visible,
+    .nav-link:focus-visible {
+      outline: 3px solid var(--primary-color);
+      outline-offset: 2px;
+    }
+  </style>
+</head>
+<body>
+
+<!-- Preloader -->
+<div id="preloader">
+  <div class="preloader-logo">Agendamentos</div>
+  <div class="preloader-text">Carregando agendamentos...</div>
+</div>
+
+<!-- Header será inserido automaticamente aqui -->
+
+<main class="main-content container">
+  <section class="section">
+    <div class="page-header">
+      <h1 class="section-title">Gerenciar Agendamentos</h1>
+      <button id="btnNovoAgendamento" class="btn btn-success">+ Novo Agendamento</button>
+    </div>
+
+    <div class="agendamentos-stats">
+      <div class="stat-card primary">
+        <h3 class="stat-value" id="totalAgendamentos">0</h3>
+        <p class="stat-label">Total de Agendamentos</p>
+      </div>
+      <div class="stat-card success">
+        <h3 class="stat-value" id="agendamentosHoje">0</h3>
+        <p class="stat-label">Agendamentos Hoje</p>
+      </div>
+      <div class="stat-card warning">
+        <h3 class="stat-value" id="agendamentosPendentes">0</h3>
+        <p class="stat-label">Pendentes</p>
+      </div>
+      <div class="stat-card danger">
+        <h3 class="stat-value" id="faturamentoTotal">R$ 0</h3>
+        <p class="stat-label">Faturamento Total</p>
+      </div>
+    </div>
+
+    <div class="filters-container">
+      <div class="filters-row">
+        <div class="filter-group">
+          <label for="filtroData" class="form-label">Data</label>
+          <input type="date" id="filtroData" class="form-control">
+        </div>
+        <div class="filter-group">
+          <label for="filtroServico" class="form-label">Serviço</label>
+          <select id="filtroServico" class="form-control">
+            <option value="">Todos os serviços</option>
+          </select>
+        </div>
+        <div class="filter-group">
+          <label for="filtroStatus" class="form-label">Status</label>
+          <select id="filtroStatus" class="form-control">
+            <option value="">Todos os status</option>
+            <option value="confirmado">Confirmado</option>
+            <option value="pendente">Pendente</option>
+            <option value="cancelado">Cancelado</option>
+          </select>
+        </div>
+        <div class="filter-group">
+          <label for="filtroCliente" class="form-label">Cliente</label>
+          <input type="text" id="filtroCliente" class="form-control" placeholder="Buscar por cliente...">
+        </div>
+        <div class="filter-group">
+          <button class="btn btn-primary" onclick="filtrarAgendamentos()">🔍 Filtrar</button>
+          <button class="btn btn-secondary" onclick="limparFiltros()">🔄 Limpar</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="table-responsive">
+      <table class="table table-striped" id="tabelaAgendamentos">
+        <thead>
+          <tr>
+            <th>Cliente</th>
+            <th>Serviço</th>
+            <th>Valor</th>
+            <th>Data</th>
+            <th>Hora</th>
+            <th>Status</th>
+            <th>Ações</th>
+          </tr>
+        </thead>
+        <tbody id="tabelaAgendamentosBody">
+          <!-- Linhas serão geradas pelo JavaScript -->
+        </tbody>
+      </table>
+    </div>
+  </section>
+</main>
+
+<!-- Modal Editar Agendamento -->
+<div class="modal" id="modalAgendamento" aria-hidden="true" aria-labelledby="modalTitulo">
+  <div class="modal-content">
+    <button class="modal-close" onclick="fecharModalAgendamento()" aria-label="Fechar modal">&times;</button>
+    <h2 id="modalTitulo">Novo Agendamento</h2>
+    <form id="formAgendamento">
+      <div class="form-group">
+        <label for="editCliente" class="form-label">Cliente</label>
+        <input type="text" id="editCliente" class="form-control" required>
+      </div>
+      <div class="form-group">
+        <label for="editServico" class="form-label">Serviço</label>
+        <select id="editServico" class="form-control" required>
+          <option value="">Selecione um serviço</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label for="editValor" class="form-label">Valor (R$)</label>
+        <input type="number" id="editValor" class="form-control" step="0.01" min="0" required>
+      </div>
+      <div class="form-group">
+        <label for="editData" class="form-label">Data</label>
+        <input type="date" id="editData" class="form-control" required>
+      </div>
+      <div class="form-group">
+        <label for="editHora" class="form-label">Hora</label>
+        <input type="time" id="editHora" class="form-control" required>
+      </div>
+      <div class="form-group">
+        <label for="editStatus" class="form-label">Status</label>
+        <select id="editStatus" class="form-control" required>
+          <option value="confirmado">Confirmado</option>
+          <option value="pendente">Pendente</option>
+          <option value="cancelado">Cancelado</option>
+        </select>
+      </div>
+      <div class="form-actions">
+        <button type="submit" class="btn btn-success">Salvar Agendamento</button>
+        <button type="button" class="btn btn-secondary" onclick="fecharModalAgendamento()">Cancelar</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<footer class="footer">
+  <div class="container footer-content">
+    <div class="footer-brand">
+      <a href="#" class="logo">Agendamento+</a>
+      <p>Sistema de Agendamento Online</p>
+    </div>
+    <nav class="footer-nav">
+      <a href="dashboard.html" class="nav-link">Dashboard</a>
+      <a href="serviços.html" class="nav-link">Serviços</a>
+      <a href="agendamento.html" class="nav-link">Agendamentos</a>
+      <a href="clientes.html" class="nav-link">Clientes</a>
+      <a href="perfil.html" class="nav-link">Perfil</a>
+    </nav>
+    <div class="footer-social">
+      <a href="https://www.instagram.com/pauloryantomaz/" target="_blank" class="footer-link">Instagram</a>
+      <a href="https://wa.me/5561985825956" target="_blank" class="footer-link">WhatsApp</a>
+    </div>
+  </div>
+  <div class="footer-copy">
+    <p>&copy; 2025 Agendamento+. Todos os direitos reservados.</p>
+  </div>
+</footer>
+
+<script src="header.js"></script>
+<script>
+// GERENCIAMENTO DE AGENDAMENTOS
+document.addEventListener('DOMContentLoaded', function() {
+  const modalAgendamento = document.getElementById('modalAgendamento');
+  const formAgendamento = document.getElementById('formAgendamento');
+  const btnNovoAgendamento = document.getElementById('btnNovoAgendamento');
+
+  // =====================
+  // GERENCIAMENTO DE AGENDAMENTOS
+  // =====================
+  let agendamentos = JSON.parse(localStorage.getItem('agendamentos')) || [];
+  let agendamentoEditando = null;
+
+  function carregarAgendamentos() {
+    const tbody = document.getElementById('tabelaAgendamentosBody');
+    tbody.innerHTML = '';
+
+    if (agendamentos.length === 0) {
+      tbody.innerHTML = '<tr><td colspan="7" style="text-align: center;">Nenhum agendamento encontrado</td></tr>';
+      atualizarEstatisticas();
+      carregarFiltros();
+      return;
+    }
+
+    // Ordenar por data e hora
+    agendamentos.sort((a, b) => new Date(a.data + 'T' + a.hora) - new Date(b.data + 'T' + b.hora));
+
+    agendamentos.forEach((agendamento, index) => {
+      const tr = document.createElement('tr');
+      tr.innerHTML = `
+        <td>${agendamento.cliente}</td>
+        <td>${agendamento.servico}</td>
+        <td>R$ ${agendamento.valor.toFixed(2)}</td>
+        <td>${formatarData(agendamento.data)}</td>
+        <td>${agendamento.hora}</td>
+        <td><span class="status-badge status-${agendamento.status}">${agendamento.status}</span></td>
+        <td class="actions-cell">
+          <button class="btn btn-secondary btn-sm" onclick="editarAgendamento(${index})">✏️ Editar</button>
+          <button class="btn btn-danger btn-sm" onclick="cancelarAgendamento(${index})">🗑️ Cancelar</button>
+        </td>
+      `;
+      tbody.appendChild(tr);
+    });
+
+    atualizarEstatisticas();
+    carregarFiltros();
+  }
+
+  function carregarFiltros() {
+    const filtroServico = document.getElementById('filtroServico');
+    const editServico = document.getElementById('editServico');
+    const servicos = JSON.parse(localStorage.getItem('servicos')) || [];
+    
+    // Limpar selects
+    filtroServico.innerHTML = '<option value="">Todos os serviços</option>';
+    editServico.innerHTML = '<option value="">Selecione um serviço</option>';
+    
+    // Popular selects
+    servicos.forEach(servico => {
+      const option1 = document.createElement('option');
+      option1.value = servico.nome;
+      option1.textContent = servico.nome;
+      filtroServico.appendChild(option1);
+
+      const option2 = document.createElement('option');
+      option2.value = servico.nome;
+      option2.textContent = servico.nome;
+      editServico.appendChild(option2);
+    });
+  }
+
+  function atualizarEstatisticas() {
+    const hoje = new Date().toISOString().split('T')[0];
+    const agendamentosHoje = agendamentos.filter(a => a.data === hoje).length;
+    const agendamentosPendentes = agendamentos.filter(a => a.status === 'pendente').length;
+    const faturamentoTotal = agendamentos.reduce((total, a) => total + a.valor, 0);
+
+    document.getElementById('totalAgendamentos').textContent = agendamentos.length;
+    document.getElementById('agendamentosHoje').textContent = agendamentosHoje;
+    document.getElementById('agendamentosPendentes').textContent = agendamentosPendentes;
+    document.getElementById('faturamentoTotal').textContent = `R$ ${faturamentoTotal.toFixed(2)}`;
+  }
+
+  function formatarData(data) {
+    const [ano, mes, dia] = data.split('-');
+    return `${dia}/${mes}/${ano}`;
+  }
+
+  // Filtros
+  window.filtrarAgendamentos = function() {
+    const data = document.getElementById('filtroData').value;
+    const servico = document.getElementById('filtroServico').value;
+    const status = document.getElementById('filtroStatus').value;
+    const cliente = document.getElementById('filtroCliente').value.toLowerCase();
+
+    const filtrados = agendamentos.filter(agendamento => {
+      const matchData = !data || agendamento.data === data;
+      const matchServico = !servico || agendamento.servico === servico;
+      const matchStatus = !status || agendamento.status === status;
+      const matchCliente = !cliente || agendamento.cliente.toLowerCase().includes(cliente);
+
+      return matchData && matchServico && matchStatus && matchCliente;
+    });
+
+    const tbody = document.getElementById('tabelaAgendamentosBody');
+    tbody.innerHTML = '';
+
+    if (filtrados.length === 0) {
+      tbody.innerHTML = '<tr><td colspan="7" style="text-align: center;">Nenhum agendamento encontrado</td></tr>';
+      return;
+    }
+
+    filtrados.forEach((agendamento, index) => {
+      const originalIndex = agendamentos.findIndex(a => a.id === agendamento.id);
+      const tr = document.createElement('tr');
+      tr.innerHTML = `
+        <td>${agendamento.cliente}</td>
+        <td>${agendamento.servico}</td>
+        <td>R$ ${agendamento.valor.toFixed(2)}</td>
+        <td>${formatarData(agendamento.data)}</td>
+        <td>${agendamento.hora}</td>
+        <td><span class="status-badge status-${agendamento.status}">${agendamento.status}</span></td>
+        <td class="actions-cell">
+          <button class="btn btn-secondary btn-sm" onclick="editarAgendamento(${originalIndex})">✏️ Editar</button>
+          <button class="btn btn-danger btn-sm" onclick="cancelarAgendamento(${originalIndex})">🗑️ Cancelar</button>
+        </td>
+      `;
+      tbody.appendChild(tr);
+    });
+  };
+
+  window.limparFiltros = function() {
+    document.getElementById('filtroData').value = '';
+    document.getElementById('filtroServico').value = '';
+    document.getElementById('filtroStatus').value = '';
+    document.getElementById('filtroCliente').value = '';
+    carregarAgendamentos();
+  };
+
+  // Modal functions
+  window.abrirModalAgendamento = function(editarIndex = null) {
+    agendamentoEditando = editarIndex;
+    const modalTitulo = document.getElementById('modalTitulo');
+    
+    if (editarIndex !== null) {
+      modalTitulo.textContent = 'Editar Agendamento';
+      const agendamento = agendamentos[editarIndex];
+      document.getElementById('editCliente').value = agendamento.cliente;
+      document.getElementById('editServico').value = agendamento.servico;
+      document.getElementById('editValor').value = agendamento.valor;
+      document.getElementById('editData').value = agendamento.data;
+      document.getElementById('editHora').value = agendamento.hora;
+      document.getElementById('editStatus').value = agendamento.status;
+    } else {
+      modalTitulo.textContent = 'Novo Agendamento';
+      // Limpar campos para novo agendamento
+      document.getElementById('editCliente').value = '';
+      document.getElementById('editServico').value = '';
+      document.getElementById('editValor').value = '';
+      document.getElementById('editData').value = '';
+      document.getElementById('editHora').value = '';
+      document.getElementById('editStatus').value = 'pendente';
+    }
+    
+    modalAgendamento.style.display = 'flex';
+  };
+
+  window.fecharModalAgendamento = function() {
+    modalAgendamento.style.display = 'none';
+    agendamentoEditando = null;
+    formAgendamento.reset();
+  };
+
+  // Form submission
+  formAgendamento.addEventListener('submit', function(e) {
+    e.preventDefault();
+    
+    const agendamento = {
+      id: agendamentoEditando !== null ? agendamentos[agendamentoEditando].id : Date.now(),
+      cliente: document.getElementById('editCliente').value,
+      servico: document.getElementById('editServico').value,
+      valor: parseFloat(document.getElementById('editValor').value),
+      data: document.getElementById('editData').value,
+      hora: document.getElementById('editHora').value,
+      status: document.getElementById('editStatus').value,
+      dataCriacao: agendamentoEditando !== null ? agendamentos[agendamentoEditando].dataCriacao : new Date().toISOString()
+    };
+
+    if (agendamentoEditando !== null) {
+      // Editar agendamento existente
+      agendamentos[agendamentoEditando] = agendamento;
+    } else {
+      // Adicionar novo agendamento
+      agendamentos.push(agendamento);
+    }
+
+    localStorage.setItem('agendamentos', JSON.stringify(agendamentos));
+    carregarAgendamentos();
+    fecharModalAgendamento();
+    
+    alert(agendamentoEditando !== null ? 'Agendamento atualizado com sucesso!' : 'Agendamento criado com sucesso!');
+  });
+
+  window.editarAgendamento = function(index) {
+    abrirModalAgendamento(index);
+  };
+
+  window.cancelarAgendamento = function(index) {
+    if (confirm('Tem certeza que deseja cancelar este agendamento?')) {
+      agendamentos[index].status = 'cancelado';
+      localStorage.setItem('agendamentos', JSON.stringify(agendamentos));
+      carregarAgendamentos();
+      alert('Agendamento cancelado com sucesso!');
+    }
+  };
+
+  // Novo agendamento via botão
+  btnNovoAgendamento.addEventListener('click', function(e) {
+    e.preventDefault();
+    abrirModalAgendamento();
+  });
+
+  // Fecha modal clicando fora
+  modalAgendamento.addEventListener('click', function(e) {
+    if (e.target === modalAgendamento) fecharModalAgendamento();
+  });
+
+  // =====================
+  // INICIALIZAÇÃO
+  // =====================
+  
+  // Inicializar dados de exemplo se não existirem
+  function inicializarDadosExemplo() {
+    if (agendamentos.length === 0) {
+      agendamentos = [
+        {
+          id: 1,
+          cliente: "João Silva",
+          servico: "Corte de Cabelo",
+          valor: 50,
+          data: new Date().toISOString().split('T')[0],
+          hora: "14:00",
+          status: "confirmado",
+          dataCriacao: new Date().toISOString()
+        },
+        {
+          id: 2,
+          cliente: "Maria Santos",
+          servico: "Manicure",
+          valor: 30,
+          data: new Date().toISOString().split('T')[0],
+          hora: "10:00",
+          status: "pendente",
+          dataCriacao: new Date().toISOString()
+        },
+        {
+          id: 3,
+          cliente: "Pedro Lima",
+          servico: "Barba",
+          valor: 25,
+          data: new Date(Date.now() + 86400000).toISOString().split('T')[0],
+          hora: "09:00",
+          status: "cancelado",
+          dataCriacao: new Date().toISOString()
+        }
+      ];
+      localStorage.setItem('agendamentos', JSON.stringify(agendamentos));
+    }
+  }
+
+  // Preloader
+  window.addEventListener('load', () => {
+    const preloader = document.getElementById('preloader');
+    const minLoadTime = 1500;
+    const loadStart = Date.now();
+    
+    setTimeout(() => {
+      const loadTime = Date.now() - loadStart;
+      const remainingTime = Math.max(3000 - loadTime, 0);
+      
+      setTimeout(() => {
+        preloader.classList.add('hidden');
+        setTimeout(() => preloader.remove(), 300);
+      }, remainingTime);
+    }, minLoadTime);
+  });
+
+  // Inicializar
+  inicializarDadosExemplo();
+  carregarAgendamentos();
+});
+</script>
+</body>
+</html>

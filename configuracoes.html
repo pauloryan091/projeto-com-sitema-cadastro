@@ -1,0 +1,1116 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Configurações - Agendamento+</title>
+  
+  <!-- Meta tags para PWA e responsividade -->
+  <meta name="theme-color" content="#007bff">
+  <meta name="apple-mobile-web-app-status-bar-style" content="#007bff">
+  <meta name="msapplication-navbutton-color" content="#007bff">
+  
+  <!-- CSS do Header -->
+  <link rel="stylesheet" href="header.css">
+  
+  <style>
+    /* ========================
+       TEMA CLARO/ESCURO - PADRONIZADO
+    ======================== */
+    :root {
+      --bg-color: #f4f4f4;
+      --text-color: #333;
+      --card-bg: #fff;
+      --primary-color: #007bff;
+      --secondary-color: #6c757d;
+      --success-color: #28a745;
+      --warning-color: #ffc107;
+      --danger-color: #dc3545;
+      --info-color: #17a2b8;
+      --shadow: 0 2px 10px rgba(0,0,0,0.1);
+      --border-radius: 12px;
+      --transition: all 0.3s ease;
+    }
+    
+    [data-theme="dark"] {
+      --bg-color: #1e1e1e;
+      --text-color: #f4f4f4;
+      --card-bg: #2a2a2a;
+      --primary-color: #0d6efd;
+      --secondary-color: #5a6268;
+      --success-color: #218838;
+      --warning-color: #e0a800;
+      --danger-color: #c82333;
+      --info-color: #138496;
+      --shadow: 0 2px 10px rgba(0,0,0,0.3);
+    }
+
+    /* ========================
+       RESET E BASE RESPONSIVA
+    ======================== */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Segoe UI', Arial, sans-serif;
+      background-color: var(--bg-color);
+      color: var(--text-color);
+      line-height: 1.6;
+      transition: var(--transition);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .container {
+      width: 90%;
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 1rem;
+    }
+
+    /* ========================
+       MAIN CONTENT RESPONSIVO
+    ======================== */
+    .main-content {
+      flex: 1;
+      padding: 2rem 0;
+    }
+
+    .section {
+      background: var(--card-bg);
+      padding: clamp(1.5rem, 4vw, 2rem);
+      border-radius: var(--border-radius);
+      box-shadow: var(--shadow);
+      margin-bottom: 1.5rem;
+    }
+
+    .section-title {
+      text-align: center;
+      margin-bottom: 2rem;
+      font-size: clamp(1.5rem, 5vw, 2rem);
+      color: var(--text-color);
+      font-weight: 700;
+    }
+
+    /* ========================
+       GRID DE CONFIGURAÇÕES
+    ======================== */
+    .settings-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(100%, 350px), 1fr));
+      gap: 1.5rem;
+      margin-top: 2rem;
+    }
+
+    .setting-card {
+      background: var(--card-bg);
+      padding: clamp(1.25rem, 3vw, 1.5rem);
+      border-radius: var(--border-radius);
+      box-shadow: var(--shadow);
+      border-left: 5px solid var(--primary-color);
+      transition: transform 0.3s ease;
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .setting-card:hover {
+      transform: translateY(-5px);
+    }
+
+    .setting-header {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      margin-bottom: 1.25rem;
+    }
+
+    .setting-icon {
+      font-size: clamp(1.5rem, 4vw, 2rem);
+      color: var(--primary-color);
+      width: 3rem;
+      text-align: center;
+    }
+
+    .setting-title {
+      font-size: clamp(1.125rem, 3vw, 1.3rem);
+      font-weight: 700;
+      margin: 0;
+      color: var(--text-color);
+    }
+
+    .setting-description {
+      color: var(--secondary-color);
+      margin-bottom: 1.5rem;
+      line-height: 1.5;
+      font-size: clamp(0.875rem, 2.5vw, 0.95rem);
+      flex: 1;
+    }
+
+    /* ========================
+       FORMULÁRIOS RESPONSIVOS
+    ======================== */
+    .form-group {
+      margin-bottom: 1.25rem;
+    }
+
+    .form-label {
+      display: block;
+      margin-bottom: 0.5rem;
+      font-weight: 600;
+      color: var(--text-color);
+      font-size: clamp(0.9rem, 2.5vw, 1rem);
+    }
+
+    .form-control {
+      width: 100%;
+      padding: clamp(0.75rem, 2.5vw, 0.875rem) 1rem;
+      border-radius: var(--border-radius);
+      border: 2px solid #ddd;
+      font-size: clamp(0.9rem, 2.5vw, 1rem);
+      background: var(--card-bg);
+      color: var(--text-color);
+      transition: border-color 0.3s;
+    }
+
+    [data-theme="dark"] .form-control {
+      border-color: #444;
+    }
+
+    .form-control:focus {
+      outline: none;
+      border-color: var(--primary-color);
+      box-shadow: 0 0 0 3px rgba(0,123,255,0.1);
+    }
+
+    textarea.form-control {
+      resize: vertical;
+      min-height: 80px;
+    }
+
+    /* ========================
+       SWITCH PERSONALIZADO
+    ======================== */
+    .switch {
+      position: relative;
+      display: inline-block;
+      width: 60px;
+      height: 34px;
+    }
+
+    .switch input {
+      opacity: 0;
+      width: 0;
+      height: 0;
+    }
+
+    .slider {
+      position: absolute;
+      cursor: pointer;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background-color: #ccc;
+      transition: .4s;
+      border-radius: 34px;
+    }
+
+    .slider:before {
+      position: absolute;
+      content: "";
+      height: 26px;
+      width: 26px;
+      left: 4px;
+      bottom: 4px;
+      background-color: white;
+      transition: .4s;
+      border-radius: 50%;
+    }
+
+    input:checked + .slider {
+      background-color: var(--primary-color);
+    }
+
+    input:checked + .slider:before {
+      transform: translateX(26px);
+    }
+
+    /* ========================
+       BOTÕES PADRONIZADOS
+    ======================== */
+    .btn {
+      background: var(--primary-color);
+      color: white;
+      border: none;
+      padding: clamp(0.875rem, 2.5vw, 1rem);
+      border-radius: var(--border-radius);
+      cursor: pointer;
+      font-size: clamp(0.875rem, 2.5vw, 1rem);
+      font-weight: 600;
+      transition: all 0.3s ease;
+      text-align: center;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.5rem;
+      min-height: 50px;
+    }
+
+    .btn-primary { background-color: var(--primary-color); }
+    .btn-success { background-color: var(--success-color); }
+    .btn-danger { background-color: var(--danger-color); }
+    .btn-warning { 
+      background-color: var(--warning-color); 
+      color: black; 
+    }
+    .btn-secondary { background-color: var(--secondary-color); }
+    .btn-info { background-color: var(--info-color); }
+
+    .btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+      opacity: 0.9;
+    }
+
+    /* ========================
+       OPÇÕES DE BACKUP
+    ======================== */
+    .backup-options {
+      display: flex;
+      gap: 1rem;
+      margin-top: 1.5rem;
+      flex-wrap: wrap;
+    }
+
+    .backup-options .btn {
+      flex: 1;
+      min-width: min(100%, 150px);
+    }
+
+    /* ========================
+       STATUS DO BACKUP
+    ======================== */
+    #backupStatus {
+      margin-top: 1rem;
+      padding: 1rem;
+      border-radius: var(--border-radius);
+      display: none;
+      font-weight: 600;
+      text-align: center;
+    }
+
+    /* ========================
+       FOOTER RESPONSIVO
+    ======================== */
+    .footer {
+      background: var(--card-bg);
+      padding: 2rem 0 1rem;
+      text-align: center;
+      font-size: clamp(0.8rem, 2.5vw, 0.9rem);
+      margin-top: auto;
+      width: 100%;
+      box-shadow: 0 -2px 5px rgba(0,0,0,0.1);
+    }
+
+    .footer-content {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 1.5rem;
+      margin-bottom: 1.5rem;
+    }
+
+    @media (min-width: 768px) {
+      .footer-content {
+        grid-template-columns: 1fr auto auto;
+        align-items: center;
+        text-align: left;
+      }
+    }
+
+    .footer-brand {
+      text-align: center;
+    }
+
+    @media (min-width: 768px) {
+      .footer-brand {
+        text-align: left;
+      }
+    }
+
+    .footer-nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1rem;
+      justify-content: center;
+    }
+
+    @media (min-width: 768px) {
+      .footer-nav {
+        justify-content: flex-start;
+      }
+    }
+
+    .footer-social {
+      display: flex;
+      gap: 1rem;
+      justify-content: center;
+    }
+
+    @media (min-width: 768px) {
+      .footer-social {
+        justify-content: flex-end;
+      }
+    }
+
+    .footer-nav a,
+    .footer-social a {
+      color: var(--primary-color);
+      text-decoration: none;
+      transition: color 0.3s ease;
+      font-weight: 500;
+    }
+
+    .footer-nav a:hover,
+    .footer-social a:hover {
+      text-decoration: underline;
+      color: #0056b3;
+    }
+
+    .footer-copy {
+      margin-top: 1.5rem;
+      padding-top: 1.5rem;
+      border-top: 1px solid #ddd;
+      color: var(--secondary-color);
+    }
+
+    [data-theme="dark"] .footer-copy {
+      border-top-color: #444;
+    }
+
+    /* ========================
+       PRELOADER OTIMIZADO
+    ======================== */
+    #preloader {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background-color: var(--bg-color);
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      z-index: 9999;
+      transition: opacity 0.3s ease, visibility 0.3s ease;
+    }
+
+    #preloader.hidden {
+      opacity: 0;
+      visibility: hidden;
+    }
+
+    .preloader-logo {
+      font-size: clamp(1.5rem, 8vw, 2.5rem);
+      font-weight: 700;
+      color: var(--primary-color);
+      animation: pulse 1.2s infinite ease-in-out;
+      margin-bottom: 1rem;
+    }
+
+    .preloader-text {
+      color: var(--secondary-color);
+      font-size: clamp(0.9rem, 3vw, 1rem);
+      text-align: center;
+    }
+
+    @keyframes pulse {
+      0%, 100% { 
+        opacity: 0.7; 
+        transform: scale(1); 
+      }
+      50% { 
+        opacity: 1; 
+        transform: scale(1.05); 
+      }
+    }
+
+    /* ========================
+       BREAKPOINTS ESPECÍFICOS
+    ======================== */
+    
+    /* Mobile Small (até 360px) */
+    @media (max-width: 360px) {
+      .container {
+        width: 95%;
+        padding: 0 0.5rem;
+      }
+      
+      .section {
+        padding: 1.25rem;
+        margin-bottom: 1rem;
+      }
+      
+      .settings-grid {
+        gap: 1rem;
+      }
+      
+      .setting-card {
+        padding: 1rem;
+      }
+      
+      .backup-options {
+        flex-direction: column;
+      }
+      
+      .backup-options .btn {
+        width: 100%;
+      }
+      
+      .setting-header {
+        flex-direction: column;
+        text-align: center;
+        gap: 0.75rem;
+      }
+      
+      .setting-icon {
+        width: auto;
+      }
+    }
+
+    /* Mobile (até 480px) */
+    @media (max-width: 480px) {
+      .settings-grid {
+        grid-template-columns: 1fr;
+      }
+      
+      .backup-options {
+        flex-direction: column;
+      }
+      
+      .backup-options .btn {
+        width: 100%;
+      }
+    }
+
+    /* Tablet (768px a 1024px) */
+    @media (min-width: 768px) and (max-width: 1024px) {
+      .settings-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    /* Desktop (acima de 1024px) */
+    @media (min-width: 1024px) {
+      .settings-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    /* Orientação paisagem em mobile */
+    @media (max-width: 768px) and (orientation: landscape) {
+      .main-content {
+        padding: 1rem 0;
+      }
+      
+      .section {
+        margin: 1rem auto;
+      }
+      
+      .settings-grid {
+        gap: 1rem;
+      }
+    }
+
+    /* Alturas específicas para mobile */
+    @media (max-height: 600px) {
+      .main-content {
+        padding: 1rem 0;
+      }
+      
+      .section {
+        margin: 1rem auto;
+      }
+    }
+
+    /* ========================
+       ACESSIBILIDADE
+    ======================== */
+    @media (prefers-reduced-motion: reduce) {
+      * {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+      }
+    }
+
+    .sr-only {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      margin: -1px;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+      white-space: nowrap;
+      border: 0;
+    }
+
+    /* Foco visível para acessibilidade */
+    .btn:focus-visible,
+    .form-control:focus-visible,
+    .theme-toggle:focus-visible,
+    .nav-link:focus-visible,
+    .switch:focus-visible {
+      outline: 3px solid var(--primary-color);
+      outline-offset: 2px;
+    }
+  </style>
+</head>
+<body>
+
+<!-- Preloader -->
+<div id="preloader">
+  <div class="preloader-logo">Configurações</div>
+  <div class="preloader-text">Carregando configurações...</div>
+</div>
+
+<header>
+  <div class="container header-content">
+    <a href="index.html" class="logo">Agendamento+</a>
+    <button id="menuBtn" aria-label="Abrir menu">☰</button>
+    <nav id="menu" class="nav-links">
+      <a href="dashboard.html" class="nav-link">Dashboard</a>
+      <a href="serviços.html" class="nav-link">Serviços</a>
+      <a href="agendamento.html" class="nav-link">Agendamentos</a>
+      <a href="clientes.html" class="nav-link">Clientes</a>
+      <a href="perfil.html" class="nav-link">Perfil</a>
+    </nav>
+    <button id="themeToggle" class="theme-toggle">🌙 Tema Escuro</button>
+  </div>
+</header>
+
+<main class="main-content container">
+  <section class="section">
+    <h1 class="section-title">Configurações do Sistema</h1>
+    
+    <div class="settings-grid">
+      <!-- Configurações de Aparência -->
+      <div class="setting-card">
+        <div class="setting-header">
+          <div class="setting-icon">🎨</div>
+          <h3 class="setting-title">Aparência</h3>
+        </div>
+        <p class="setting-description">Personalize a aparência do sistema conforme sua preferência.</p>
+        
+        <div class="form-group">
+          <label class="form-label">Tema Escuro</label>
+          <label class="switch">
+            <input type="checkbox" id="darkModeToggle">
+            <span class="slider"></span>
+          </label>
+        </div>
+
+        <div class="form-group">
+          <label for="primaryColor" class="form-label">Cor Primária</label>
+          <input type="color" id="primaryColor" class="form-control" value="#007bff">
+        </div>
+
+        <button class="btn btn-primary" onclick="salvarAparencia()">Salvar Aparência</button>
+      </div>
+
+      <!-- Configurações de Negócio -->
+      <div class="setting-card">
+        <div class="setting-header">
+          <div class="setting-icon">🏢</div>
+          <h3 class="setting-title">Informações do Negócio</h3>
+        </div>
+        <p class="setting-description">Configure as informações básicas do seu estabelecimento.</p>
+        
+        <div class="form-group">
+          <label for="businessName" class="form-label">Nome do Estabelecimento</label>
+          <input type="text" id="businessName" class="form-control" placeholder="Nome do seu negócio">
+        </div>
+
+        <div class="form-group">
+          <label for="businessPhone" class="form-label">Telefone</label>
+          <input type="tel" id="businessPhone" class="form-control" placeholder="(61) 99999-9999">
+        </div>
+
+        <div class="form-group">
+          <label for="businessEmail" class="form-label">Email</label>
+          <input type="email" id="businessEmail" class="form-control" placeholder="contato@negocio.com">
+        </div>
+
+        <div class="form-group">
+          <label for="businessAddress" class="form-label">Endereço</label>
+          <textarea id="businessAddress" class="form-control" placeholder="Endereço completo" rows="3"></textarea>
+        </div>
+
+        <button class="btn btn-primary" onclick="salvarNegocio()">Salvar Informações</button>
+      </div>
+
+      <!-- Backup e Restauração -->
+      <div class="setting-card">
+        <div class="setting-header">
+          <div class="setting-icon">💾</div>
+          <h3 class="setting-title">Backup de Dados</h3>
+        </div>
+        <p class="setting-description">Faça backup dos seus dados ou restaure de um backup anterior.</p>
+        
+        <div class="backup-options">
+          <button class="btn btn-success" onclick="fazerBackup()">Fazer Backup</button>
+          <button class="btn btn-warning" onclick="restaurarBackup()">Restaurar Backup</button>
+        </div>
+
+        <div class="form-group" style="margin-top: 1.5rem;">
+          <label for="autoBackup" class="form-label">Backup Automático</label>
+          <label class="switch">
+            <input type="checkbox" id="autoBackup">
+            <span class="slider"></span>
+          </label>
+        </div>
+
+        <div id="backupStatus" style="margin-top: 1rem; padding: 1rem; border-radius: var(--border-radius); display: none;"></div>
+      </div>
+
+      <!-- Exportação de Dados -->
+      <div class="setting-card">
+        <div class="setting-header">
+          <div class="setting-icon">📊</div>
+          <h3 class="setting-title">Exportação de Dados</h3>
+        </div>
+        <p class="setting-description">Exporte relatórios e dados do sistema para análise externa.</p>
+        
+        <div class="backup-options">
+          <button class="btn btn-info" onclick="exportarRelatorioAgendamentos()">
+            Relatório de Agendamentos
+          </button>
+          <button class="btn btn-info" onclick="exportarRelatorioClientes()">
+            Relatório de Clientes
+          </button>
+        </div>
+
+        <div class="backup-options">
+          <button class="btn btn-primary" onclick="exportarDadosCompletos()">
+            Exportar Dados Completos
+          </button>
+        </div>
+      </div>
+
+      <!-- Configurações de Sistema -->
+      <div class="setting-card">
+        <div class="setting-header">
+          <div class="setting-icon">⚙️</div>
+          <h3 class="setting-title">Configurações do Sistema</h3>
+        </div>
+        <p class="setting-description">Configurações avançadas do sistema e manutenção.</p>
+        
+        <div class="form-group">
+          <label for="notifications" class="form-label">Notificações por Email</label>
+          <label class="switch">
+            <input type="checkbox" id="notifications">
+            <span class="slider"></span>
+          </label>
+        </div>
+
+        <div class="form-group">
+          <label for="autoLogout" class="form-label">Logout Automático (minutos)</label>
+          <input type="number" id="autoLogout" class="form-control" min="5" max="120" value="30">
+        </div>
+
+        <div class="backup-options">
+          <button class="btn btn-warning" onclick="resetarConfiguracoes()">
+            Resetar Configurações
+          </button>
+          <button class="btn btn-secondary" onclick="limparCache()">
+            Limpar Cache
+          </button>
+        </div>
+      </div>
+
+      <!-- Sobre o Sistema -->
+      <div class="setting-card">
+        <div class="setting-header">
+          <div class="setting-icon">ℹ️</div>
+          <h3 class="setting-title">Sobre o Sistema</h3>
+        </div>
+        <p class="setting-description">Informações sobre a versão e detalhes do sistema.</p>
+        
+        <div class="form-group">
+          <p><strong>Versão:</strong> 2.1.0</p>
+          <p><strong>Desenvolvedor:</strong> Grupo Senac</p>
+          <p><strong>Última Atualização:</strong> 2025</p>
+          <p><strong>Contato:</strong> senacgroup@gmail.com</p>
+        </div>
+
+        <div class="backup-options">
+          <button class="btn btn-primary" onclick="verificarAtualizacoes()">Verificar Atualizações</button>
+          <button class="btn btn-secondary" onclick="verLogs()">Ver Logs do Sistema</button>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="footer">
+  <div class="container footer-content">
+    <div class="footer-brand">
+      <a href="#" class="logo">Agendamento+</a>
+      <p>Sistema de Agendamento Online</p>
+    </div>
+    <nav class="footer-nav">
+      <a href="dashboard.html" class="nav-link">Dashboard</a>
+      <a href="serviços.html" class="nav-link">Serviços</a>
+      <a href="agendamento.html" class="nav-link">Agendamentos</a>
+      <a href="clientes.html" class="nav-link">Clientes</a>
+      <a href="perfil.html" class="nav-link">Perfil</a>
+      <a href="configuracoes.html" class="nav-link">Configurações</a>
+    </nav>
+    <div class="footer-social">
+      <a href="https://www.instagram.com/pauloryantomaz/" target="_blank" class="footer-link">Instagram</a>
+      <a href="https://wa.me/5561985825956" target="_blank" class="footer-link">WhatsApp</a>
+    </div>
+  </div>
+  <div class="footer-copy">
+    <p>&copy; 2025 Agendamento+. Todos os direitos reservados.</p>
+  </div>
+</footer>
+
+<script>
+document.addEventListener('DOMContentLoaded', () => {
+  const menuBtn = document.getElementById('menuBtn');
+  const navLinks = document.getElementById('menu');
+  const themeToggle = document.getElementById('themeToggle');
+
+  // =====================
+  // TEMA CLARO / ESCURO
+  // =====================
+  const currentTheme = localStorage.getItem("theme") || "light";
+  document.documentElement.setAttribute("data-theme", currentTheme);
+  updateButtonText();
+
+  themeToggle.addEventListener("click", () => {
+    const newTheme = document.documentElement.getAttribute("data-theme") === "light" ? "dark" : "light";
+    document.documentElement.setAttribute("data-theme", newTheme);
+    localStorage.setItem("theme", newTheme);
+    updateButtonText();
+  });
+
+  function updateButtonText() {
+    const theme = document.documentElement.getAttribute("data-theme");
+    themeToggle.textContent = theme === "light" ? "🌙 Tema Escuro" : "☀️ Tema Claro";
+  }
+
+  // =====================
+  // MENU MOBILE
+  // =====================
+  menuBtn.addEventListener('click', () => {
+    navLinks.classList.toggle('show');
+    menuBtn.textContent = navLinks.classList.contains('show') ? '✕' : '☰';
+  });
+
+  // Fechar menu ao clicar em um link
+  document.querySelectorAll('.nav-link').forEach(link => {
+    link.addEventListener('click', () => {
+      navLinks.classList.remove('show');
+      menuBtn.textContent = '☰';
+    });
+  });
+
+  // =====================
+  // PRELOADER - 3 SEGUNDOS
+  // =====================
+  window.addEventListener("load", () => {
+    const preloader = document.getElementById("preloader");
+    
+    // Garantir que o preloader fique pelo menos 1.5 segundos
+    const minLoadTime = 1500;
+    const loadStart = Date.now();
+    
+    setTimeout(() => {
+      const loadTime = Date.now() - loadStart;
+      const remainingTime = Math.max(3000 - loadTime, 0);
+      
+      setTimeout(() => {
+        preloader.classList.add("hidden");
+        
+        // Remover completamente do DOM após animação
+        setTimeout(() => {
+          preloader.remove();
+        }, 300);
+      }, remainingTime);
+    }, minLoadTime);
+  });
+
+  // =====================
+  // CARREGAR CONFIGURAÇÕES
+  // =====================
+  function carregarConfiguracoes() {
+    const configuracoes = JSON.parse(localStorage.getItem('configuracoes')) || {};
+    
+    // Aparência
+    document.getElementById('darkModeToggle').checked = configuracoes.darkMode || false;
+    document.getElementById('primaryColor').value = configuracoes.primaryColor || '#007bff';
+    
+    // Negócio
+    document.getElementById('businessName').value = configuracoes.businessName || '';
+    document.getElementById('businessPhone').value = configuracoes.businessPhone || '';
+    document.getElementById('businessEmail').value = configuracoes.businessEmail || '';
+    document.getElementById('businessAddress').value = configuracoes.businessAddress || '';
+    
+    // Backup
+    document.getElementById('autoBackup').checked = configuracoes.autoBackup || false;
+    
+    // Sistema
+    document.getElementById('notifications').checked = configuracoes.notifications || false;
+    document.getElementById('autoLogout').value = configuracoes.autoLogout || 30;
+  }
+
+  // =====================
+  // FUNÇÕES DE CONFIGURAÇÃO
+  // =====================
+  window.salvarAparencia = () => {
+    const configuracoes = JSON.parse(localStorage.getItem('configuracoes')) || {};
+    configuracoes.darkMode = document.getElementById('darkModeToggle').checked;
+    configuracoes.primaryColor = document.getElementById('primaryColor').value;
+    
+    localStorage.setItem('configuracoes', JSON.stringify(configuracoes));
+    
+    // Aplicar tema imediatamente
+    if (configuracoes.darkMode) {
+      document.documentElement.setAttribute("data-theme", "dark");
+    } else {
+      document.documentElement.setAttribute("data-theme", "light");
+    }
+    
+    updateButtonText();
+    alert('Configurações de aparência salvas com sucesso!');
+  };
+
+  window.salvarNegocio = () => {
+    const configuracoes = JSON.parse(localStorage.getItem('configuracoes')) || {};
+    configuracoes.businessName = document.getElementById('businessName').value;
+    configuracoes.businessPhone = document.getElementById('businessPhone').value;
+    configuracoes.businessEmail = document.getElementById('businessEmail').value;
+    configuracoes.businessAddress = document.getElementById('businessAddress').value;
+    
+    localStorage.setItem('configuracoes', JSON.stringify(configuracoes));
+    alert('Informações do negócio salvas com sucesso!');
+  };
+
+  // =====================
+  // BACKUP E RESTAURAÇÃO
+  // =====================
+  window.fazerBackup = () => {
+    const backup = {
+      agendamentos: JSON.parse(localStorage.getItem('agendamentos')) || [],
+      clientes: JSON.parse(localStorage.getItem('clientes')) || [],
+      servicos: JSON.parse(localStorage.getItem('servicos')) || [],
+      configuracoes: JSON.parse(localStorage.getItem('configuracoes')) || {},
+      usuarios: JSON.parse(localStorage.getItem('usuarios')) || [],
+      dataBackup: new Date().toISOString()
+    };
+
+    const blob = new Blob([JSON.stringify(backup, null, 2)], { type: 'application/json' });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = `backup-agendamento-plus-${new Date().toISOString().split('T')[0]}.json`;
+    a.click();
+    URL.revokeObjectURL(url);
+
+    const status = document.getElementById('backupStatus');
+    status.style.display = 'block';
+    status.style.backgroundColor = 'var(--success-color)';
+    status.style.color = 'white';
+    status.textContent = 'Backup realizado com sucesso!';
+    
+    setTimeout(() => {
+      status.style.display = 'none';
+    }, 5000);
+  };
+
+  window.restaurarBackup = () => {
+    const input = document.createElement('input');
+    input.type = 'file';
+    input.accept = '.json';
+    
+    input.onchange = e => {
+      const file = e.target.files[0];
+      const reader = new FileReader();
+      
+      reader.onload = event => {
+        try {
+          const backup = JSON.parse(event.target.result);
+          
+          if (confirm('Tem certeza que deseja restaurar este backup? Todos os dados atuais serão substituídos.')) {
+            localStorage.setItem('agendamentos', JSON.stringify(backup.agendamentos || []));
+            localStorage.setItem('clientes', JSON.stringify(backup.clientes || []));
+            localStorage.setItem('servicos', JSON.stringify(backup.servicos || []));
+            localStorage.setItem('configuracoes', JSON.stringify(backup.configuracoes || {}));
+            localStorage.setItem('usuarios', JSON.stringify(backup.usuarios || []));
+            
+            alert('Backup restaurado com sucesso! A página será recarregada.');
+            location.reload();
+          }
+        } catch (error) {
+          alert('Erro ao restaurar backup: Arquivo inválido.');
+        }
+      };
+      
+      reader.readAsText(file);
+    };
+    
+    input.click();
+  };
+
+  // =====================
+  // EXPORTAÇÃO DE RELATÓRIOS
+  // =====================
+  window.exportarRelatorioAgendamentos = () => {
+    const agendamentos = JSON.parse(localStorage.getItem('agendamentos')) || [];
+    
+    if (agendamentos.length === 0) {
+      alert('Não há agendamentos para exportar.');
+      return;
+    }
+    
+    const relatorio = {
+      tipo: 'Relatório de Agendamentos',
+      dataExportacao: new Date().toISOString(),
+      totalAgendamentos: agendamentos.length,
+      agendamentos: agendamentos
+    };
+
+    const blob = new Blob([JSON.stringify(relatorio, null, 2)], { type: 'application/json' });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = `relatorio-agendamentos-${new Date().toISOString().split('T')[0]}.json`;
+    a.click();
+    URL.revokeObjectURL(url);
+    
+    alert('Relatório de agendamentos exportado com sucesso!');
+  };
+
+  window.exportarRelatorioClientes = () => {
+    const clientes = JSON.parse(localStorage.getItem('clientes')) || [];
+    
+    if (clientes.length === 0) {
+      alert('Não há clientes para exportar.');
+      return;
+    }
+    
+    const relatorio = {
+      tipo: 'Relatório de Clientes',
+      dataExportacao: new Date().toISOString(),
+      totalClientes: clientes.length,
+      clientes: clientes
+    };
+
+    const blob = new Blob([JSON.stringify(relatorio, null, 2)], { type: 'application/json' });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = `relatorio-clientes-${new Date().toISOString().split('T')[0]}.json`;
+    a.click();
+    URL.revokeObjectURL(url);
+    
+    alert('Relatório de clientes exportado com sucesso!');
+  };
+
+  window.exportarDadosCompletos = () => {
+    const dados = {
+      agendamentos: JSON.parse(localStorage.getItem('agendamentos')) || [],
+      clientes: JSON.parse(localStorage.getItem('clientes')) || [],
+      servicos: JSON.parse(localStorage.getItem('servicos')) || [],
+      configuracoes: JSON.parse(localStorage.getItem('configuracoes')) || {},
+      usuarios: JSON.parse(localStorage.getItem('usuarios')) || [],
+      dataExportacao: new Date().toISOString()
+    };
+
+    const blob = new Blob([JSON.stringify(dados, null, 2)], { type: 'application/json' });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = `dados-completos-agendamento-plus-${new Date().toISOString().split('T')[0]}.json`;
+    a.click();
+    URL.revokeObjectURL(url);
+    
+    alert('Dados completos exportados com sucesso!');
+  };
+
+  // =====================
+  // FUNÇÕES DE SISTEMA
+  // =====================
+  window.resetarConfiguracoes = () => {
+    if (confirm('Tem certeza que deseja resetar todas as configurações para os padrões de fábrica?')) {
+      localStorage.removeItem('configuracoes');
+      alert('Configurações resetadas com sucesso! A página será recarregada.');
+      location.reload();
+    }
+  };
+
+  window.limparCache = () => {
+    if (confirm('Deseja limpar o cache do sistema?')) {
+      // Limpar apenas dados temporários, mantendo agendamentos, clientes, etc.
+      localStorage.removeItem('cache');
+      alert('Cache limpo com sucesso!');
+    }
+  };
+
+  // =====================
+  // FUNÇÕES ADICIONAIS
+  // =====================
+  window.verificarAtualizacoes = () => {
+    alert('Seu sistema está atualizado com a versão mais recente (v2.1.0)');
+  };
+
+  window.verLogs = () => {
+    alert('Funcionalidade de logs em desenvolvimento...');
+  };
+
+  // Formatação do telefone do negócio
+  document.getElementById('businessPhone').addEventListener('input', function(e) {
+    let value = e.target.value.replace(/\D/g, '');
+    if (value.length > 11) value = value.substring(0, 11);
+    
+    if (value.length > 10) {
+      value = value.replace(/^(\d{2})(\d{5})(\d{4})/, '($1) $2-$3');
+    } else if (value.length > 6) {
+      value = value.replace(/^(\d{2})(\d{4})(\d{0,4})/, '($1) $2-$3');
+    } else if (value.length > 2) {
+      value = value.replace(/^(\d{2})(\d{0,5})/, '($1) $2');
+    } else if (value.length > 0) {
+      value = value.replace(/^(\d{0,2})/, '($1');
+    }
+    
+    e.target.value = value;
+  });
+
+  // Salvar configurações do sistema
+  window.salvarConfiguracoesSistema = () => {
+    const configuracoes = JSON.parse(localStorage.getItem('configuracoes')) || {};
+    configuracoes.notifications = document.getElementById('notifications').checked;
+    configuracoes.autoLogout = document.getElementById('autoLogout').value;
+    
+    localStorage.setItem('configuracoes', JSON.stringify(configuracoes));
+    alert('Configurações do sistema salvas com sucesso!');
+  };
+
+  // Adicionar evento de salvar para configurações do sistema
+  document.querySelector('.setting-card:nth-child(5) .btn-primary').addEventListener('click', window.salvarConfiguracoesSistema);
+
+  // Carregar configurações ao iniciar
+  carregarConfiguracoes();
+});
+</script>
+</body>
+</html>

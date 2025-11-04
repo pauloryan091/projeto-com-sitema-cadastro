@@ -1,0 +1,555 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dashboard - Agendamento+</title>
+  
+  <style>
+    :root {
+      --bg-color: #f4f4f4;
+      --text-color: #333;
+      --card-bg: #fff;
+      --primary-color: #007bff;
+      --secondary-color: #6c757d;
+      --success-color: #28a745;
+      --warning-color: #ffc107;
+      --danger-color: #dc3545;
+      --info-color: #17a2b8;
+      --shadow: 0 2px 10px rgba(0,0,0,0.1);
+      --border-radius: 12px;
+    }
+    
+    [data-theme="dark"] {
+      --bg-color: #1e1e1e;
+      --text-color: #f4f4f4;
+      --card-bg: #2a2a2a;
+      --primary-color: #0d6efd;
+      --secondary-color: #5a6268;
+      --success-color: #218838;
+      --warning-color: #e0a800;
+      --danger-color: #c82333;
+      --info-color: #138496;
+      --shadow: 0 2px 10px rgba(0,0,0,0.3);
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Segoe UI', Arial, sans-serif;
+      background-color: var(--bg-color);
+      color: var(--text-color);
+      line-height: 1.6;
+      transition: all 0.3s ease;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    header {
+      background: var(--card-bg);
+      box-shadow: var(--shadow);
+      padding: 1rem 0;
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+    }
+
+    .container {
+      width: 90%;
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 1rem;
+    }
+
+    .header-content {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1rem;
+    }
+
+    .logo {
+      font-weight: 700;
+      font-size: clamp(1.25rem, 4vw, 1.5rem);
+      color: var(--primary-color);
+      text-decoration: none;
+    }
+
+    .header-actions {
+      display: flex;
+      gap: 1rem;
+      align-items: center;
+    }
+
+    .theme-toggle, .logout-btn {
+      background: none;
+      border: 2px solid var(--primary-color);
+      color: var(--primary-color);
+      padding: 0.5rem 1rem;
+      border-radius: var(--border-radius);
+      cursor: pointer;
+      font-weight: 600;
+      transition: all 0.3s ease;
+      font-size: clamp(0.875rem, 3vw, 1rem);
+    }
+
+    .theme-toggle:hover, .logout-btn:hover {
+      background: var(--primary-color);
+      color: #fff;
+      transform: translateY(-2px);
+    }
+
+    .main-content {
+      flex: 1;
+      padding: 2rem 0;
+    }
+
+    .section {
+      background: var(--card-bg);
+      padding: clamp(1.5rem, 4vw, 2rem);
+      border-radius: var(--border-radius);
+      box-shadow: var(--shadow);
+      margin-bottom: 1.5rem;
+    }
+
+    .section-title {
+      text-align: center;
+      margin-bottom: 2rem;
+      font-size: clamp(1.5rem, 5vw, 2rem);
+      color: var(--text-color);
+      font-weight: 700;
+    }
+
+    .dashboard-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(100%, 250px), 1fr));
+      gap: 1.5rem;
+      margin-bottom: 2rem;
+    }
+
+    .stat-card {
+      background: var(--card-bg);
+      padding: clamp(1.25rem, 3vw, 1.5rem);
+      border-radius: var(--border-radius);
+      text-align: center;
+      box-shadow: var(--shadow);
+      border-left: 5px solid;
+      transition: transform 0.3s ease;
+      min-height: 120px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+
+    .stat-card:hover {
+      transform: translateY(-5px);
+    }
+
+    .stat-card.primary {
+      border-left-color: var(--primary-color);
+    }
+
+    .stat-card.success {
+      border-left-color: var(--success-color);
+    }
+
+    .stat-card.warning {
+      border-left-color: var(--warning-color);
+    }
+
+    .stat-card.danger {
+      border-left-color: var(--danger-color);
+    }
+
+    .stat-card.info {
+      border-left-color: var(--info-color);
+    }
+
+    .stat-value {
+      font-size: clamp(1.75rem, 5vw, 2.5rem);
+      font-weight: 700;
+      margin: 0;
+      color: var(--text-color);
+      line-height: 1.2;
+    }
+
+    .stat-label {
+      font-size: clamp(0.8rem, 2.5vw, 0.95rem);
+      color: var(--secondary-color);
+      margin: 0.5rem 0 0 0;
+      line-height: 1.3;
+    }
+
+    .welcome-message {
+      text-align: center;
+      margin-bottom: 2rem;
+      font-size: clamp(1rem, 3vw, 1.2rem);
+      color: var(--text-color);
+    }
+
+    .quick-actions {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(100%, 200px), 1fr));
+      gap: 1rem;
+      margin-top: 1.5rem;
+    }
+
+    .action-btn {
+      background: var(--primary-color);
+      color: white;
+      border: none;
+      padding: clamp(0.875rem, 2.5vw, 1rem);
+      border-radius: var(--border-radius);
+      cursor: pointer;
+      font-size: clamp(0.875rem, 2.5vw, 1rem);
+      font-weight: 600;
+      transition: all 0.3s ease;
+      text-align: center;
+      text-decoration: none;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.5rem;
+      min-height: 50px;
+    }
+
+    .action-btn:hover {
+      background: var(--secondary-color);
+      transform: translateY(-2px);
+      box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+    }
+
+    .footer {
+      background: var(--card-bg);
+      padding: 2rem 0 1rem;
+      text-align: center;
+      font-size: clamp(0.8rem, 2.5vw, 0.9rem);
+      margin-top: auto;
+      width: 100%;
+      box-shadow: 0 -2px 5px rgba(0,0,0,0.1);
+    }
+
+    .footer-content {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 1.5rem;
+      margin-bottom: 1.5rem;
+    }
+
+    @media (min-width: 768px) {
+      .footer-content {
+        grid-template-columns: 1fr auto auto;
+        align-items: center;
+        text-align: left;
+      }
+    }
+
+    .footer-brand {
+      text-align: center;
+    }
+
+    @media (min-width: 768px) {
+      .footer-brand {
+        text-align: left;
+      }
+    }
+
+    .footer-nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1rem;
+      justify-content: center;
+    }
+
+    @media (min-width: 768px) {
+      .footer-nav {
+        justify-content: flex-start;
+      }
+    }
+
+    .footer-social {
+      display: flex;
+      gap: 1rem;
+      justify-content: center;
+    }
+
+    @media (min-width: 768px) {
+      .footer-social {
+        justify-content: flex-end;
+      }
+    }
+
+    .footer-nav a,
+    .footer-social a {
+      color: var(--primary-color);
+      text-decoration: none;
+      transition: color 0.3s ease;
+      font-weight: 500;
+    }
+
+    .footer-nav a:hover,
+    .footer-social a:hover {
+      text-decoration: underline;
+      color: #0056b3;
+    }
+
+    .footer-copy {
+      margin-top: 1.5rem;
+      padding-top: 1.5rem;
+      border-top: 1px solid #ddd;
+      color: var(--secondary-color);
+    }
+
+    [data-theme="dark"] .footer-copy {
+      border-top-color: #444;
+    }
+
+    .access-denied {
+      text-align: center;
+      padding: 3rem 1rem;
+    }
+
+    .access-denied h1 {
+      color: var(--danger-color);
+      margin-bottom: 1rem;
+    }
+
+    .access-denied p {
+      margin-bottom: 2rem;
+      font-size: 1.1rem;
+    }
+
+    .login-redirect-btn {
+      background: var(--primary-color);
+      color: white;
+      border: none;
+      padding: 1rem 2rem;
+      border-radius: var(--border-radius);
+      font-size: 1.1rem;
+      font-weight: 600;
+      cursor: pointer;
+      text-decoration: none;
+      display: inline-block;
+      transition: all 0.3s ease;
+    }
+
+    .login-redirect-btn:hover {
+      background: #0056b3;
+      transform: translateY(-2px);
+    }
+
+    @media (max-width: 480px) {
+      .header-content {
+        flex-wrap: wrap;
+      }
+      
+      .header-actions {
+        order: 2;
+        width: 100%;
+        justify-content: center;
+        margin-top: 1rem;
+      }
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <div class="container header-content">
+    <a href="dashboard.html" class="logo">Agendamento+</a>
+    <div class="header-actions">
+      <button id="themeToggle" class="theme-toggle" aria-label="Alternar tema">
+        Tema Escuro
+      </button>
+      <button id="logoutBtn" class="logout-btn">
+        Sair
+      </button>
+    </div>
+  </div>
+</header>
+
+<main class="main-content container">
+  <div id="dashboardContent">
+    <!-- Conteúdo do Dashboard será carregado aqui se o usuário estiver logado -->
+    <section class="section">
+      <h1 class="section-title">Dashboard Geral</h1>
+      
+      <div class="welcome-message" id="welcomeMessage">
+        Bem-vindo ao sistema!
+      </div>
+      
+      <div class="dashboard-grid">
+        <div class="stat-card primary">
+          <h3 class="stat-value" id="agendamentosHoje">0</h3>
+          <p class="stat-label">Agendamentos Hoje</p>
+        </div>
+        <div class="stat-card success">
+          <h3 class="stat-value" id="agendamentosSemana">0</h3>
+          <p class="stat-label">Agendamentos Esta Semana</p>
+        </div>
+        <div class="stat-card warning">
+          <h3 class="stat-value" id="servicosDisponiveis">0</h3>
+          <p class="stat-label">Serviços Disponíveis</p>
+        </div>
+        <div class="stat-card danger">
+          <h3 class="stat-value" id="pendencias">0</h3>
+          <p class="stat-label">Pendências</p>
+        </div>
+        <div class="stat-card info">
+          <h3 class="stat-value" id="totalClientes">0</h3>
+          <p class="stat-label">Total de Clientes</p>
+        </div>
+        <div class="stat-card primary">
+          <h3 class="stat-value" id="faturamentoMes">R$ 0</h3>
+          <p class="stat-label">Faturamento do Mês</p>
+        </div>
+      </div>
+
+      <div class="quick-actions">
+        <a href="agendar.html" class="action-btn">Novo Agendamento</a>
+        <a href="serviços.html" class="action-btn">Gerenciar Serviços</a>
+        <a href="clientes.html" class="action-btn">Ver Clientes</a>
+        <a href="perfil.html" class="action-btn">Configurações</a>
+      </div>
+    </section>
+  </div>
+
+  <div id="accessDenied" style="display: none;">
+    <div class="section access-denied">
+      <h1>⚠️ Acesso Negado</h1>
+      <p>Você precisa estar logado para acessar o dashboard.</p>
+      <a href="index.html" class="login-redirect-btn">Fazer Login</a>
+    </div>
+  </div>
+</main>
+
+<footer class="footer">
+  <div class="container footer-content">
+    <div class="footer-brand">
+      <a href="#" class="logo">Agendamento+</a>
+      <p>Sistema de Agendamento Online</p>
+    </div>
+    <nav class="footer-nav">
+      <a href="dashboard.html" class="nav-link">Dashboard</a>
+      <a href="serviços.html" class="nav-link">Serviços</a>
+      <a href="agendamento.html" class="nav-link">Agendamentos</a>
+      <a href="clientes.html" class="nav-link">Clientes</a>
+      <a href="perfil.html" class="nav-link">Perfil</a>
+    </nav>
+    <div class="footer-social">
+      <a href="https://www.instagram.com/pauloryantomaz/" target="_blank" class="footer-link">Instagram</a>
+      <a href="https://wa.me/5561985825956" target="_blank" class="footer-link">WhatsApp</a>
+    </div>
+  </div>
+  <div class="footer-copy">
+    <p>&copy; 2025 Agendamento+. Todos os direitos reservados.</p>
+  </div>
+</footer>
+
+<script>
+  // =====================
+  // VERIFICAÇÃO DE LOGIN
+  // =====================
+  document.addEventListener('DOMContentLoaded', () => {
+    const isLoggedIn = localStorage.getItem('isLoggedIn') === 'true';
+    const usuario = localStorage.getItem('usuario');
+    
+    const dashboardContent = document.getElementById('dashboardContent');
+    const accessDenied = document.getElementById('accessDenied');
+    const welcomeMessage = document.getElementById('welcomeMessage');
+
+    if (!isLoggedIn) {
+      // Usuário não está logado - mostrar mensagem de acesso negado
+      dashboardContent.style.display = 'none';
+      accessDenied.style.display = 'block';
+    } else {
+      // Usuário está logado - mostrar dashboard
+      dashboardContent.style.display = 'block';
+      accessDenied.style.display = 'none';
+      
+      // Personalizar mensagem de boas-vindas
+      if (usuario) {
+        welcomeMessage.textContent = `Bem-vindo, ${usuario}!`;
+      }
+      
+      // Carregar dados do dashboard
+      carregarDashboard();
+    }
+
+    // =====================
+    // TEMA CLARO / ESCURO
+    // =====================
+    const themeToggle = document.getElementById("themeToggle");
+    const currentTheme = localStorage.getItem("theme") || "light";
+    
+    document.documentElement.setAttribute("data-theme", currentTheme);
+    updateButtonText();
+
+    themeToggle.addEventListener("click", () => {
+      const newTheme = document.documentElement.getAttribute("data-theme") === "light" ? "dark" : "light";
+      document.documentElement.setAttribute("data-theme", newTheme);
+      localStorage.setItem("theme", newTheme);
+      updateButtonText();
+    });
+
+    function updateButtonText() {
+      const theme = document.documentElement.getAttribute("data-theme");
+      themeToggle.textContent = theme === "light" ? "Tema Escuro" : "Tema Claro";
+    }
+
+    // =====================
+    // LOGOUT
+    // =====================
+    document.getElementById('logoutBtn').addEventListener('click', () => {
+      localStorage.removeItem('isLoggedIn');
+      localStorage.removeItem('usuario');
+      window.location.href = 'index.html';
+    });
+
+    // =====================
+    // DADOS DO DASHBOARD (SIMULADO)
+    // =====================
+    function carregarDashboard() {
+      // Dados simulados - em um sistema real, viriam de uma API
+      const dadosSimulados = {
+        agendamentosHoje: 5,
+        agendamentosSemana: 23,
+        servicosDisponiveis: 8,
+        pendencias: 3,
+        totalClientes: 47,
+        faturamentoMes: 1250.00
+      };
+
+      // Atualizar estatísticas
+      document.getElementById('agendamentosHoje').textContent = dadosSimulados.agendamentosHoje;
+      document.getElementById('agendamentosSemana').textContent = dadosSimulados.agendamentosSemana;
+      document.getElementById('servicosDisponiveis').textContent = dadosSimulados.servicosDisponiveis;
+      document.getElementById('pendencias').textContent = dadosSimulados.pendencias;
+      document.getElementById('totalClientes').textContent = dadosSimulados.totalClientes;
+      document.getElementById('faturamentoMes').textContent = formatarMoeda(dadosSimulados.faturamentoMes);
+    }
+
+    function formatarMoeda(valor) {
+      return new Intl.NumberFormat('pt-BR', {
+        style: 'currency',
+        currency: 'BRL'
+      }).format(valor);
+    }
+  });
+
+  // Proteger contra acesso direto via URL
+  window.addEventListener('load', () => {
+    const isLoggedIn = localStorage.getItem('isLoggedIn') === 'true';
+    if (!isLoggedIn && window.location.pathname.includes('dashboard.html')) {
+      // Redirecionar para login se tentar acessar dashboard sem estar logado
+      window.location.href = 'index.html';
+    }
+  });
+</script>
+</body>
+</html>

@@ -1,0 +1,1151 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Cadastro - Agendamento+</title>
+  
+  <!-- Meta tags para PWA e responsividade -->
+  <meta name="theme-color" content="#007bff">
+  <meta name="apple-mobile-web-app-status-bar-style" content="#007bff">
+  <meta name="msapplication-navbutton-color" content="#007bff">
+  
+  <style>
+    /* ========================
+       TEMA CLARO/ESCURO - OTIMIZADO
+    ======================== */
+    :root {
+      --bg-color: #f4f4f4;
+      --text-color: #333;
+      --card-bg: #fff;
+      --primary-color: #007bff;
+      --secondary-color: #6c757d;
+      --success-color: #28a745;
+      --danger-color: #dc3545;
+      --shadow: 0 2px 10px rgba(0,0,0,0.1);
+      --border-radius: 12px;
+    }
+    
+    [data-theme="dark"] {
+      --bg-color: #1e1e1e;
+      --text-color: #f4f4f4;
+      --card-bg: #2a2a2a;
+      --primary-color: #0d6efd;
+      --secondary-color: #5a6268;
+      --success-color: #218838;
+      --danger-color: #c82333;
+      --shadow: 0 2px 10px rgba(0,0,0,0.3);
+    }
+
+    /* ========================
+       RESET E BASE RESPONSIVA
+    ======================== */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Segoe UI', Arial, sans-serif;
+      background-color: var(--bg-color);
+      color: var(--text-color);
+      line-height: 1.6;
+      transition: all 0.3s ease;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* ========================
+       HEADER RESPONSIVO
+    ======================== */
+    header {
+      background: var(--card-bg);
+      box-shadow: var(--shadow);
+      padding: 1rem 0;
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      backdrop-filter: blur(10px);
+    }
+
+    .container {
+      width: 90%;
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 1rem;
+    }
+
+    .header-content {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1rem;
+    }
+
+    .logo {
+      font-weight: 700;
+      font-size: clamp(1.25rem, 4vw, 1.5rem);
+      color: var(--primary-color);
+      text-decoration: none;
+    }
+
+    .theme-toggle {
+      background: none;
+      border: 2px solid var(--primary-color);
+      color: var(--primary-color);
+      padding: 0.5rem 1rem;
+      border-radius: var(--border-radius);
+      cursor: pointer;
+      font-weight: 600;
+      transition: all 0.3s ease;
+      font-size: clamp(0.875rem, 3vw, 1rem);
+      min-width: 80px;
+    }
+
+    .theme-toggle:hover {
+      background: var(--primary-color);
+      color: #fff;
+      transform: translateY(-2px);
+    }
+
+    /* ========================
+       MAIN CONTENT RESPONSIVO
+    ======================== */
+    .main-content {
+      flex: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 2rem 1rem;
+      min-height: calc(100vh - 140px);
+    }
+
+    .section {
+      background: var(--card-bg);
+      padding: clamp(1.5rem, 5vw, 2.5rem);
+      border-radius: var(--border-radius);
+      box-shadow: var(--shadow);
+      width: 100%;
+      max-width: 500px;
+      margin: 0 auto;
+    }
+
+    .section-title {
+      text-align: center;
+      margin-bottom: 2rem;
+      font-size: clamp(1.5rem, 6vw, 2rem);
+      color: var(--text-color);
+      font-weight: 700;
+    }
+
+    /* ========================
+       SEÇÃO DE FOTO DE PERFIL
+    ======================== */
+    .profile-photo-section {
+      text-align: center;
+      margin-bottom: 2rem;
+    }
+
+    .profile-avatar-container {
+      position: relative;
+      display: inline-block;
+      margin-bottom: 1rem;
+    }
+
+    .profile-avatar {
+      width: clamp(100px, 20vw, 120px);
+      height: clamp(100px, 20vw, 120px);
+      border-radius: 50%;
+      background: var(--primary-color);
+      color: white;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: clamp(2rem, 6vw, 3rem);
+      margin: 0 auto;
+      border: 4px solid var(--card-bg);
+      box-shadow: var(--shadow);
+      object-fit: cover;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      font-weight: 700;
+    }
+
+    .profile-avatar:hover {
+      transform: scale(1.05);
+      box-shadow: 0 6px 20px rgba(0,0,0,0.15);
+    }
+
+    .change-photo-btn {
+      position: absolute;
+      bottom: 0.5rem;
+      right: 0.5rem;
+      width: clamp(2rem, 6vw, 2.25rem);
+      height: clamp(2rem, 6vw, 2.25rem);
+      border-radius: 50%;
+      background: var(--primary-color);
+      color: white;
+      border: none;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: clamp(0.75rem, 2vw, 0.875rem);
+      box-shadow: 0 2px 8px rgba(0,0,0,0.2);
+      transition: all 0.3s ease;
+    }
+
+    .change-photo-btn:hover {
+      background: var(--success-color);
+      transform: scale(1.1);
+    }
+
+    .photo-hint {
+      font-size: clamp(0.8rem, 2.5vw, 0.9rem);
+      color: var(--secondary-color);
+      margin-top: 0.5rem;
+    }
+
+    /* ========================
+       FORMULÁRIO RESPONSIVO
+    ======================== */
+    .form-group {
+      margin-bottom: 1.5rem;
+    }
+
+    .form-label {
+      display: block;
+      margin-bottom: 0.5rem;
+      font-weight: 600;
+      color: var(--text-color);
+      font-size: clamp(0.9rem, 2.5vw, 1rem);
+    }
+
+    .form-control {
+      width: 100%;
+      padding: clamp(0.75rem, 2.5vw, 0.875rem) 1rem;
+      border-radius: var(--border-radius);
+      border: 2px solid #ddd;
+      font-size: clamp(0.9rem, 2.5vw, 1rem);
+      background: var(--card-bg);
+      color: var(--text-color);
+      transition: border-color 0.3s;
+    }
+
+    [data-theme="dark"] .form-control {
+      border-color: #444;
+    }
+
+    .form-control:focus {
+      outline: none;
+      border-color: var(--primary-color);
+      box-shadow: 0 0 0 3px rgba(0,123,255,0.1);
+    }
+
+    /* ========================
+       BOTÕES RESPONSIVOS
+    ======================== */
+    .btn {
+      width: 100%;
+      padding: clamp(0.875rem, 3vw, 1rem);
+      border: none;
+      border-radius: var(--border-radius);
+      background-color: var(--success-color);
+      color: white;
+      font-size: clamp(1rem, 3vw, 1.125rem);
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      margin-top: 0.5rem;
+    }
+
+    .btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+      opacity: 0.9;
+    }
+
+    .btn-primary {
+      background-color: var(--primary-color);
+    }
+
+    .btn-secondary {
+      background-color: var(--secondary-color);
+    }
+
+    .btn-danger {
+      background-color: var(--danger-color);
+    }
+
+    .register-link {
+      text-align: center;
+      margin-top: 1.5rem;
+      font-size: clamp(0.875rem, 2.5vw, 1rem);
+    }
+
+    .register-link a {
+      color: var(--primary-color);
+      text-decoration: none;
+      font-weight: 600;
+      transition: color 0.3s ease;
+    }
+
+    .register-link a:hover {
+      text-decoration: underline;
+      color: #0056b3;
+    }
+
+    /* ========================
+       FOOTER RESPONSIVO
+    ======================== */
+    .footer {
+      background: var(--card-bg);
+      padding: 2rem 0 1rem;
+      text-align: center;
+      font-size: clamp(0.8rem, 2.5vw, 0.9rem);
+      margin-top: auto;
+      width: 100%;
+      box-shadow: 0 -2px 5px rgba(0,0,0,0.1);
+    }
+
+    .footer-content {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 1.5rem;
+      margin-bottom: 1.5rem;
+    }
+
+    @media (min-width: 768px) {
+      .footer-content {
+        grid-template-columns: 1fr auto auto;
+        align-items: center;
+        text-align: left;
+      }
+    }
+
+    .footer-brand {
+      text-align: center;
+    }
+
+    @media (min-width: 768px) {
+      .footer-brand {
+        text-align: left;
+      }
+    }
+
+    .footer-nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1rem;
+      justify-content: center;
+    }
+
+    @media (min-width: 768px) {
+      .footer-nav {
+        justify-content: flex-start;
+      }
+    }
+
+    .footer-social {
+      display: flex;
+      gap: 1rem;
+      justify-content: center;
+    }
+
+    @media (min-width: 768px) {
+      .footer-social {
+        justify-content: flex-end;
+      }
+    }
+
+    .footer-nav a,
+    .footer-social a {
+      color: var(--primary-color);
+      text-decoration: none;
+      transition: color 0.3s ease;
+      font-weight: 500;
+    }
+
+    .footer-nav a:hover,
+    .footer-social a:hover {
+      text-decoration: underline;
+      color: #0056b3;
+    }
+
+    .footer-copy {
+      margin-top: 1.5rem;
+      padding-top: 1.5rem;
+      border-top: 1px solid #ddd;
+      color: var(--secondary-color);
+    }
+
+    [data-theme="dark"] .footer-copy {
+      border-top-color: #444;
+    }
+
+    /* ========================
+       MODAL DE FOTO
+    ======================== */
+    .modal-overlay {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background-color: rgba(0,0,0,0.5);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      z-index: 2000;
+      opacity: 0;
+      visibility: hidden;
+      transition: all 0.3s ease;
+      padding: 1rem;
+    }
+
+    .modal-overlay.show {
+      opacity: 1;
+      visibility: visible;
+    }
+
+    .modal {
+      background: var(--card-bg);
+      border-radius: var(--border-radius);
+      box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+      width: 100%;
+      max-width: 500px;
+      padding: clamp(1.5rem, 4vw, 2rem);
+      transform: translateY(-20px);
+      transition: transform 0.3s ease;
+    }
+
+    .modal-overlay.show .modal {
+      transform: translateY(0);
+    }
+
+    .modal-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 1.5rem;
+      border-bottom: 1px solid #ddd;
+      padding-bottom: 1rem;
+    }
+
+    [data-theme="dark"] .modal-header {
+      border-bottom-color: #444;
+    }
+
+    .modal-title {
+      font-size: clamp(1.25rem, 4vw, 1.5rem);
+      font-weight: 700;
+      margin: 0;
+    }
+
+    .modal-close {
+      background: none;
+      border: none;
+      font-size: 1.5rem;
+      cursor: pointer;
+      color: var(--secondary-color);
+      transition: color 0.3s;
+      width: 2rem;
+      height: 2rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 50%;
+    }
+
+    .modal-close:hover {
+      color: var(--danger-color);
+      background-color: rgba(0,0,0,0.1);
+    }
+
+    .modal-body {
+      margin-bottom: 1.5rem;
+    }
+
+    .photo-preview {
+      width: clamp(120px, 25vw, 150px);
+      height: clamp(120px, 25vw, 150px);
+      border-radius: 50%;
+      margin: 0 auto 1.5rem;
+      background-color: #f8f9fa;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      border: 2px dashed #ddd;
+    }
+
+    [data-theme="dark"] .photo-preview {
+      background-color: #333;
+      border-color: #555;
+    }
+
+    .photo-preview img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .photo-preview-placeholder {
+      color: var(--secondary-color);
+      text-align: center;
+      font-size: clamp(0.8rem, 2.5vw, 0.9rem);
+    }
+
+    .file-input-container {
+      position: relative;
+      margin-bottom: 1rem;
+    }
+
+    .file-input {
+      position: absolute;
+      opacity: 0;
+      width: 100%;
+      height: 100%;
+      cursor: pointer;
+    }
+
+    .file-input-label {
+      display: block;
+      padding: clamp(0.75rem, 2.5vw, 0.875rem) 1.25rem;
+      background-color: var(--primary-color);
+      color: white;
+      border-radius: var(--border-radius);
+      text-align: center;
+      cursor: pointer;
+      transition: background-color 0.3s;
+      font-weight: 600;
+    }
+
+    .file-input-label:hover {
+      background-color: #0069d9;
+    }
+
+    .photo-options {
+      display: flex;
+      gap: 0.75rem;
+      justify-content: center;
+      margin-top: 1.5rem;
+      flex-wrap: wrap;
+    }
+
+    /* ========================
+       NOTIFICAÇÕES
+    ======================== */
+    .floating-notification {
+      position: fixed;
+      top: clamp(1.25rem, 4vw, 1.875rem);
+      right: clamp(1.25rem, 4vw, 1.875rem);
+      background: var(--success-color);
+      color: white;
+      padding: clamp(0.75rem, 3vw, 1rem) clamp(1rem, 4vw, 1.25rem);
+      border-radius: var(--border-radius);
+      box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+      z-index: 1001;
+      animation: slideInRight 0.3s ease;
+      max-width: min(300px, 90vw);
+      font-size: clamp(0.8rem, 2.5vw, 0.9rem);
+    }
+
+    .floating-notification.success {
+      background: var(--success-color);
+    }
+
+    .floating-notification.error {
+      background: var(--danger-color);
+    }
+
+    .floating-notification.info {
+      background: var(--primary-color);
+    }
+
+    @keyframes slideInRight {
+      from {
+        opacity: 0;
+        transform: translateX(100%);
+      }
+      to {
+        opacity: 1;
+        transform: translateX(0);
+      }
+    }
+
+    @keyframes slideOutRight {
+      from {
+        opacity: 1;
+        transform: translateX(0);
+      }
+      to {
+        opacity: 0;
+        transform: translateX(100%);
+      }
+    }
+
+    /* ========================
+       BREAKPOINTS ESPECÍFICOS
+    ======================== */
+    
+    /* Mobile Small (até 360px) */
+    @media (max-width: 360px) {
+      .container {
+        width: 95%;
+        padding: 0 0.5rem;
+      }
+      
+      .section {
+        padding: 1.25rem;
+      }
+      
+      .profile-avatar {
+        width: 90px;
+        height: 90px;
+        font-size: 2rem;
+      }
+      
+      .change-photo-btn {
+        width: 1.75rem;
+        height: 1.75rem;
+        font-size: 0.75rem;
+      }
+      
+      .photo-options {
+        flex-direction: column;
+      }
+      
+      .photo-options .btn {
+        width: 100%;
+      }
+    }
+
+    /* Mobile (até 480px) */
+    @media (max-width: 480px) {
+      .main-content {
+        padding: 1rem;
+      }
+      
+      .section {
+        margin: 1rem;
+      }
+    }
+
+    /* Tablet (768px a 1024px) */
+    @media (min-width: 768px) and (max-width: 1024px) {
+      .section {
+        max-width: 450px;
+      }
+    }
+
+    /* Orientação paisagem em mobile */
+    @media (max-width: 768px) and (orientation: landscape) {
+      .main-content {
+        padding: 1rem;
+        min-height: auto;
+      }
+      
+      .section {
+        max-width: 90%;
+        margin: 1rem auto;
+      }
+      
+      .form-group {
+        margin-bottom: 1rem;
+      }
+    }
+
+    /* Alturas específicas para mobile */
+    @media (max-height: 600px) {
+      .main-content {
+        padding: 1rem;
+        min-height: auto;
+      }
+      
+      .section {
+        margin: 1rem auto;
+      }
+      
+      .profile-photo-section {
+        margin-bottom: 1rem;
+      }
+    }
+
+    /* ========================
+       ACESSIBILIDADE
+    ======================== */
+    @media (prefers-reduced-motion: reduce) {
+      * {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+      }
+    }
+
+    .sr-only {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      margin: -1px;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+      white-space: nowrap;
+      border: 0;
+    }
+
+    /* Foco visível para acessibilidade */
+    .btn:focus-visible,
+    .form-control:focus-visible,
+    .theme-toggle:focus-visible,
+    .file-input-label:focus-visible,
+    .modal-close:focus-visible,
+    .change-photo-btn:focus-visible {
+      outline: 3px solid var(--primary-color);
+      outline-offset: 2px;
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <div class="container header-content">
+    <a href="index.html" class="logo">Agendamento+</a>
+    <button id="themeToggle" class="theme-toggle" aria-label="Alternar tema">
+      Tema Escuro
+    </button>
+  </div>
+</header>
+
+<main class="main-content">
+  <div class="container">
+    <section class="section">
+      <h2 class="section-title">Criar sua Conta</h2>
+      
+      <!-- Seção da Foto de Perfil -->
+      <div class="profile-photo-section">
+        <div class="profile-avatar-container">
+          <img id="profileAvatar" class="profile-avatar" src="" alt="Foto de perfil">
+          <button class="change-photo-btn" onclick="openPhotoModal()" aria-label="Adicionar foto de perfil">
+            Foto
+          </button>
+        </div>
+        <p class="photo-hint">Clique em 'Foto' para adicionar uma foto de perfil (opcional)</p>
+      </div>
+      
+      <form id="cadastroForm">
+        <div class="form-group">
+          <label for="nome" class="form-label"> Nome Completo</label>
+          <input type="text" id="nome" class="form-control" placeholder="Digite seu nome completo" required>
+        </div>
+
+        <div class="form-group">
+          <label for="username" class="form-label"> Nome de Usuário</label>
+          <input type="text" id="username" class="form-control" placeholder="Escolha um nome de usuário" required>
+        </div>
+
+        <div class="form-group">
+          <label for="email" class="form-label"> E-mail</label>
+          <input type="email" id="email" class="form-control" placeholder="Digite seu e-mail" required>
+        </div>
+
+        <div class="form-group">
+          <label for="telefone" class="form-label"> Telefone</label>
+          <input type="tel" id="telefone" class="form-control" placeholder="(61) 99999-9999" required>
+        </div>
+
+        <div class="form-group">
+          <label for="senha" class="form-label"> Senha</label>
+          <input type="password" id="senha" class="form-control" placeholder="Crie uma senha forte (mínimo 6 caracteres)" required>
+        </div>
+
+        <div class="form-group">
+          <label for="confirmarSenha" class="form-label"> Confirmar Senha</label>
+          <input type="password" id="confirmarSenha" class="form-control" placeholder="Digite a senha novamente" required>
+        </div>
+
+        <button type="submit" class="btn">Cadastrar</button>
+      </form>
+      
+      <div class="register-link">
+        <p>Já tem conta? <a href="index.html">Faça login</a></p>
+      </div>
+    </section>
+  </div>
+</main>
+
+<footer class="footer">
+  <div class="container footer-content">
+    <div class="footer-brand">
+      <a href="#" class="logo">Agendamento+</a>
+      <p>Sistema de Agendamento Online</p>
+    </div>
+    <nav class="footer-nav">
+      <a href="dashboard.html" class="nav-link">Dashboard</a>
+      <a href="serviços.html" class="nav-link">Serviços</a>
+      <a href="agendamento.html" class="nav-link">Agendamentos</a>
+      <a href="clientes.html" class="nav-link">Clientes</a>
+      <a href="perfil.html" class="nav-link">Perfil</a>
+    </nav>
+    <div class="footer-social">
+      <a href="https://www.instagram.com/pauloryantomaz/" target="_blank" class="footer-link">Instagram</a>
+      <a href="https://wa.me/5561985825956" target="_blank" class="footer-link">WhatsApp</a>
+    </div>
+  </div>
+  <div class="footer-copy">
+    <p>&copy; 2025 Agendamento+. Todos os direitos reservados.</p>
+  </div>
+</footer>
+
+<!-- Modal para trocar foto -->
+<div class="modal-overlay" id="photoModal">
+  <div class="modal">
+    <div class="modal-header">
+      <h2 class="modal-title">Adicionar Foto de Perfil</h2>
+      <button class="modal-close" onclick="closePhotoModal()" aria-label="Fechar modal">&times;</button>
+    </div>
+    <div class="modal-body">
+      <div class="photo-preview" id="photoPreview">
+        <div class="photo-preview-placeholder">Prévia da foto</div>
+      </div>
+      
+      <div class="file-input-container">
+        <input type="file" id="photoInput" class="file-input" accept="image/*" aria-label="Selecionar foto">
+        <label for="photoInput" class="file-input-label">Escolher Foto</label>
+      </div>
+      
+      <div class="photo-options">
+        <button class="btn btn-primary" id="savePhotoBtn" onclick="savePhoto()" disabled>Salvar Foto</button>
+        <button class="btn btn-danger" onclick="removePhoto()">Remover Foto</button>
+        <button class="btn btn-secondary" onclick="closePhotoModal()">Cancelar</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+// =====================
+// VARIÁVEIS GLOBAIS
+// =====================
+let currentPhotoFile = null;
+
+document.addEventListener('DOMContentLoaded', () => {
+  const themeToggle = document.getElementById('themeToggle');
+  const cadastroForm = document.getElementById('cadastroForm');
+
+  // =====================
+  // TEMA CLARO / ESCURO
+  // =====================
+  const currentTheme = localStorage.getItem("theme") || "light";
+  document.documentElement.setAttribute("data-theme", currentTheme);
+  updateButtonText();
+
+  themeToggle.addEventListener("click", () => {
+    const newTheme = document.documentElement.getAttribute("data-theme") === "light" ? "dark" : "light";
+    document.documentElement.setAttribute("data-theme", newTheme);
+    localStorage.setItem("theme", newTheme);
+    updateButtonText();
+  });
+
+  function updateButtonText() {
+    const theme = document.documentElement.getAttribute("data-theme");
+    themeToggle.textContent = theme === "light" ? "Tema Escuro" : "Tema Claro";
+  }
+
+  // =====================
+  // SISTEMA DE FOTO DE PERFIL
+  // =====================
+  document.getElementById('photoInput').addEventListener('change', function(e) {
+    const file = e.target.files[0];
+    if (file) {
+      if (!file.type.match('image.*')) {
+        mostrarNotificacao('Por favor, selecione apenas arquivos de imagem.', 'error');
+        return;
+      }
+      
+      if (file.size > 5 * 1024 * 1024) {
+        mostrarNotificacao('A imagem deve ter no máximo 5MB.', 'error');
+        return;
+      }
+      
+      currentPhotoFile = file;
+      
+      const reader = new FileReader();
+      reader.onload = function(e) {
+        const preview = document.getElementById('photoPreview');
+        preview.innerHTML = `<img src="${e.target.result}" alt="Prévia da foto">`;
+        document.getElementById('savePhotoBtn').disabled = false;
+      };
+      reader.readAsDataURL(file);
+    }
+  });
+
+  // =====================
+  // CADASTRO DE USUÁRIO - ATUALIZADO
+  // =====================
+  cadastroForm.addEventListener('submit', (e) => {
+    e.preventDefault();
+    
+    const nome = document.getElementById('nome').value.trim();
+    const username = document.getElementById('username').value.trim();
+    const email = document.getElementById('email').value.trim().toLowerCase();
+    const telefone = document.getElementById('telefone').value;
+    const senha = document.getElementById('senha').value;
+    const confirmarSenha = document.getElementById('confirmarSenha').value;
+
+    // Validações
+    if (senha !== confirmarSenha) {
+      mostrarNotificacao('As senhas não coincidem!', 'error');
+      return;
+    }
+
+    if (senha.length < 6) {
+      mostrarNotificacao('A senha deve ter pelo menos 6 caracteres!', 'error');
+      return;
+    }
+
+    if (username.length < 3) {
+      mostrarNotificacao('O nome de usuário deve ter pelo menos 3 caracteres!', 'error');
+      return;
+    }
+
+    // Salvar usuário no localStorage
+    const usuario = {
+      id: Date.now().toString(),
+      nome,
+      username: username.toLowerCase(),
+      email,
+      telefone,
+      senha, // Em produção, isso deveria ser criptografado!
+      dataCadastro: new Date().toISOString()
+    };
+
+    // Adicionar foto de perfil se existir
+    const savedPhoto = localStorage.getItem('tempProfilePhoto');
+    if (savedPhoto) {
+      usuario.fotoPerfil = savedPhoto;
+      localStorage.removeItem('tempProfilePhoto');
+    }
+
+    // Verificar se usuário já existe (email OU username)
+    const usuarios = JSON.parse(localStorage.getItem('usuarios')) || [];
+    const usuarioExistente = usuarios.find(u => 
+      u.email === email || u.username === username.toLowerCase()
+    );
+    
+    if (usuarioExistente) {
+      if (usuarioExistente.email === email) {
+        mostrarNotificacao('Este e-mail já está cadastrado!', 'error');
+      } else {
+        mostrarNotificacao('Este nome de usuário já está em uso!', 'error');
+      }
+      return;
+    }
+
+    usuarios.push(usuario);
+    localStorage.setItem('usuarios', JSON.stringify(usuarios));
+    
+    mostrarNotificacao('Cadastro realizado com sucesso! Redirecionando para login...', 'success');
+    
+    // Limpar formulário e redirecionar para login após 2 segundos
+    setTimeout(() => {
+      cadastroForm.reset();
+      window.location.href = 'index.html';
+    }, 2000);
+  });
+
+  // Formatação do telefone
+  document.getElementById('telefone').addEventListener('input', function(e) {
+    let value = e.target.value.replace(/\D/g, '');
+    if (value.length > 11) value = value.substring(0, 11);
+    
+    if (value.length > 10) {
+      value = value.replace(/^(\d{2})(\d{5})(\d{4})/, '($1) $2-$3');
+    } else if (value.length > 6) {
+      value = value.replace(/^(\d{2})(\d{4})(\d{0,4})/, '($1) $2-$3');
+    } else if (value.length > 2) {
+      value = value.replace(/^(\d{2})(\d{0,5})/, '($1) $2');
+    } else if (value.length > 0) {
+      value = value.replace(/^(\d{0,2})/, '($1');
+    }
+    
+    e.target.value = value;
+  });
+});
+
+// =====================
+// FUNÇÕES DO SISTEMA DE FOTO
+// =====================
+function openPhotoModal() {
+  document.getElementById('photoModal').classList.add('show');
+}
+
+function closePhotoModal() {
+  document.getElementById('photoModal').classList.remove('show');
+  resetPhotoModal();
+}
+
+function resetPhotoModal() {
+  const preview = document.getElementById('photoPreview');
+  preview.innerHTML = '<div class="photo-preview-placeholder">Prévia da foto</div>';
+  document.getElementById('photoInput').value = '';
+  document.getElementById('savePhotoBtn').disabled = true;
+  currentPhotoFile = null;
+}
+
+function savePhoto() {
+  if (!currentPhotoFile) {
+    mostrarNotificacao('Nenhuma foto selecionada.', 'error');
+    return;
+  }
+  
+  const reader = new FileReader();
+  reader.onload = function(e) {
+    localStorage.setItem('tempProfilePhoto', e.target.result);
+    document.getElementById('profileAvatar').src = e.target.result;
+    document.getElementById('profileAvatar').style.backgroundColor = 'transparent';
+    document.getElementById('profileAvatar').innerHTML = '';
+    
+    closePhotoModal();
+    mostrarNotificacao('Foto de perfil adicionada com sucesso!', 'success');
+  };
+  reader.readAsDataURL(currentPhotoFile);
+}
+
+function removePhoto() {
+  localStorage.removeItem('tempProfilePhoto');
+  document.getElementById('profileAvatar').src = '';
+  document.getElementById('profileAvatar').style.backgroundColor = '';
+  document.getElementById('profileAvatar').innerHTML = 'U';
+  document.getElementById('profileAvatar').style.display = 'flex';
+  
+  closePhotoModal();
+  mostrarNotificacao('Foto de perfil removida.', 'info');
+}
+
+// Carregar foto temporária se existir
+window.addEventListener('load', () => {
+  const savedPhoto = localStorage.getItem('tempProfilePhoto');
+  const avatar = document.getElementById('profileAvatar');
+  
+  if (savedPhoto) {
+    avatar.src = savedPhoto;
+    avatar.style.backgroundColor = 'transparent';
+    avatar.innerHTML = '';
+  } else {
+    avatar.src = '';
+    avatar.style.backgroundColor = '';
+    avatar.innerHTML = 'U';
+    avatar.style.display = 'flex';
+  }
+});
+
+// Fechar modal ao clicar fora
+document.getElementById('photoModal').addEventListener('click', function(e) {
+  if (e.target === this) {
+    closePhotoModal();
+  }
+});
+
+// Função para mostrar notificações
+function mostrarNotificacao(mensagem, tipo = 'info') {
+  const notificacaoAnterior = document.querySelector('.floating-notification');
+  if (notificacaoAnterior) {
+    notificacaoAnterior.remove();
+  }
+  
+  const notification = document.createElement('div');
+  notification.className = `floating-notification ${tipo}`;
+  notification.textContent = mensagem;
+  
+  document.body.appendChild(notification);
+  
+  setTimeout(() => {
+    notification.style.animation = 'slideOutRight 0.3s ease';
+    setTimeout(() => notification.remove(), 300);
+  }, 3000);
+}
+
+// Foco no primeiro campo ao carregar
+window.addEventListener('load', function() {
+  setTimeout(() => {
+    const nomeField = document.getElementById('nome');
+    if (nomeField) {
+      nomeField.focus();
+    }
+  }, 500);
+});
+// =====================
+// CADASTRO DE USUÁRIO - INTEGRADO COM API
+// =====================
+cadastroForm.addEventListener('submit', async (e) => {
+  e.preventDefault();
+  
+  const nome = document.getElementById('nome').value;
+  const email = document.getElementById('email').value;
+  const telefone = document.getElementById('telefone').value;
+  const senha = document.getElementById('senha').value;
+  const confirmarSenha = document.getElementById('confirmarSenha').value;
+
+  // Validações client-side
+  if (senha !== confirmarSenha) {
+    mostrarNotificacao('As senhas não coincidem!', 'error');
+    return;
+  }
+
+  if (senha.length < 6) {
+    mostrarNotificacao('A senha deve ter pelo menos 6 caracteres!', 'error');
+    return;
+  }
+
+  try {
+    // Preparar dados para API
+    const usuarioData = {
+      nome: nome,
+      username: email.split('@')[0], // Gera username do email
+      email: email,
+      telefone: telefone,
+      senha: senha
+    };
+
+    // Adicionar foto se existir
+    const savedPhoto = localStorage.getItem('tempProfilePhoto');
+    if (savedPhoto) {
+      usuarioData.foto_perfil = savedPhoto;
+    }
+
+    // Enviar para API
+    const response = await fetch('/api/cadastro', {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+      },
+      body: JSON.stringify(usuarioData)
+    });
+
+    const data = await response.json();
+
+    if (data.success) {
+      mostrarNotificacao(data.message, 'success');
+      
+      // Limpar dados temporários
+      localStorage.removeItem('tempProfilePhoto');
+      
+      // Redirecionar após sucesso
+      setTimeout(() => {
+        window.location.href = 'dashboard.html';
+      }, 2000);
+    } else {
+      mostrarNotificacao(data.message, 'error');
+    }
+  } catch (error) {
+    console.error('Erro no cadastro:', error);
+    mostrarNotificacao('Erro ao conectar com o servidor', 'error');
+  }
+});
+</script>
+</body>
+</html>

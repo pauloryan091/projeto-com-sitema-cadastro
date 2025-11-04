@@ -1,0 +1,705 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Login - Sistema de Agendamento</title>
+  
+  <style>
+    :root {
+      --bg-color: #f4f4f4;
+      --text-color: #333;
+      --card-bg: #fff;
+      --primary-color: #007bff;
+      --secondary-color: #6c757d;
+      --success-color: #28a745;
+      --danger-color: #dc3545;
+      --shadow: 0 2px 10px rgba(0,0,0,0.1);
+      --border-radius: 12px;
+    }
+    
+    [data-theme="dark"] {
+      --bg-color: #1e1e1e;
+      --text-color: #f4f4f4;
+      --card-bg: #2a2a2a;
+      --primary-color: #0d6efd;
+      --secondary-color: #5a6268;
+      --success-color: #218838;
+      --danger-color: #c82333;
+      --shadow: 0 2px 10px rgba(0,0,0,0.3);
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Segoe UI', Arial, sans-serif;
+      background-color: var(--bg-color);
+      color: var(--text-color);
+      line-height: 1.6;
+      transition: all 0.3s ease;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    header {
+      background: var(--card-bg);
+      box-shadow: var(--shadow);
+      padding: 1rem 0;
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+    }
+
+    .container {
+      width: 90%;
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 1rem;
+    }
+
+    .header-content {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1rem;
+    }
+
+    .logo {
+      font-weight: 700;
+      font-size: clamp(1.25rem, 4vw, 1.5rem);
+      color: var(--primary-color);
+      text-decoration: none;
+    }
+
+    .theme-toggle {
+      background: none;
+      border: 2px solid var(--primary-color);
+      color: var(--primary-color);
+      padding: 0.5rem 1rem;
+      border-radius: var(--border-radius);
+      cursor: pointer;
+      font-weight: 600;
+      transition: all 0.3s ease;
+      font-size: clamp(0.875rem, 3vw, 1rem);
+      min-width: 80px;
+    }
+
+    .theme-toggle:hover {
+      background: var(--primary-color);
+      color: #fff;
+      transform: translateY(-2px);
+    }
+
+    .main-content {
+      flex: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 2rem 1rem;
+      min-height: calc(100vh - 140px);
+    }
+
+    .section {
+      background: var(--card-bg);
+      padding: clamp(1.5rem, 5vw, 2.5rem);
+      border-radius: var(--border-radius);
+      box-shadow: var(--shadow);
+      width: 100%;
+      max-width: 400px;
+      margin: 0 auto;
+    }
+
+    .section-title {
+      text-align: center;
+      margin-bottom: 2rem;
+      font-size: clamp(1.5rem, 6vw, 2rem);
+      color: var(--text-color);
+      font-weight: 700;
+    }
+
+    .form-group {
+      margin-bottom: 1.5rem;
+    }
+
+    .form-label {
+      display: block;
+      margin-bottom: 0.5rem;
+      font-weight: 600;
+      color: var(--text-color);
+      font-size: clamp(0.9rem, 3vw, 1rem);
+    }
+
+    .form-control {
+      width: 100%;
+      padding: 0.875rem 1rem;
+      border-radius: var(--border-radius);
+      border: 2px solid #ddd;
+      font-size: clamp(0.9rem, 3vw, 1rem);
+      background: var(--card-bg);
+      color: var(--text-color);
+      transition: all 0.3s ease;
+    }
+
+    [data-theme="dark"] .form-control {
+      border-color: #444;
+    }
+
+    .form-control:focus {
+      outline: none;
+      border-color: var(--primary-color);
+      box-shadow: 0 0 0 3px rgba(0,123,255,0.1);
+      transform: translateY(-2px);
+    }
+
+    .btn {
+      width: 100%;
+      padding: 1rem;
+      border: none;
+      border-radius: var(--border-radius);
+      background-color: var(--primary-color);
+      color: white;
+      font-size: clamp(1rem, 3vw, 1.125rem);
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      min-height: 50px;
+    }
+
+    .btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+      background-color: #0056b3;
+    }
+
+    .register-link {
+      text-align: center;
+      margin-top: 1.5rem;
+      font-size: clamp(0.875rem, 3vw, 1rem);
+    }
+
+    .register-link a {
+      color: var(--primary-color);
+      text-decoration: none;
+      font-weight: 600;
+      transition: color 0.3s ease;
+    }
+
+    .register-link a:hover {
+      text-decoration: underline;
+      color: #0056b3;
+    }
+
+    .footer {
+      background: var(--card-bg);
+      padding: 2rem 0 1rem;
+      text-align: center;
+      font-size: clamp(0.8rem, 2.5vw, 0.9rem);
+      margin-top: auto;
+      box-shadow: 0 -2px 5px rgba(0,0,0,0.1);
+    }
+
+    .footer-content {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 1.5rem;
+      margin-bottom: 1.5rem;
+    }
+
+    @media (min-width: 768px) {
+      .footer-content {
+        grid-template-columns: 1fr auto auto;
+        align-items: center;
+        text-align: left;
+      }
+    }
+
+    .footer-brand {
+      text-align: center;
+    }
+
+    @media (min-width: 768px) {
+      .footer-brand {
+        text-align: left;
+      }
+    }
+
+    .footer-nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1rem;
+      justify-content: center;
+    }
+
+    @media (min-width: 768px) {
+      .footer-nav {
+        justify-content: flex-start;
+      }
+    }
+
+    .footer-social {
+      display: flex;
+      gap: 1rem;
+      justify-content: center;
+    }
+
+    @media (min-width: 768px) {
+      .footer-social {
+        justify-content: flex-end;
+      }
+    }
+
+    .footer-nav a,
+    .footer-social a {
+      color: var(--primary-color);
+      text-decoration: none;
+      transition: color 0.3s ease;
+      font-weight: 500;
+    }
+
+    .footer-nav a:hover,
+    .footer-social a:hover {
+      text-decoration: underline;
+      color: #0056b3;
+    }
+
+    .footer-copy {
+      margin-top: 1.5rem;
+      padding-top: 1.5rem;
+      border-top: 1px solid #ddd;
+      color: var(--secondary-color);
+    }
+
+    [data-theme="dark"] .footer-copy {
+      border-top-color: #444;
+    }
+
+    #preloader {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background-color: var(--bg-color);
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      z-index: 9999;
+      transition: opacity 0.3s ease, visibility 0.3s ease;
+    }
+
+    #preloader.hidden {
+      opacity: 0;
+      visibility: hidden;
+    }
+
+    .preloader-logo {
+      font-size: clamp(1.5rem, 8vw, 2.5rem);
+      font-weight: 700;
+      color: var(--primary-color);
+      animation: pulse 1.2s infinite ease-in-out;
+      margin-bottom: 1rem;
+    }
+
+    .preloader-text {
+      color: var(--secondary-color);
+      font-size: clamp(0.9rem, 3vw, 1rem);
+      text-align: center;
+    }
+
+    @keyframes pulse {
+      0%, 100% { 
+        opacity: 0.7; 
+        transform: scale(1); 
+      }
+      50% { 
+        opacity: 1; 
+        transform: scale(1.05); 
+      }
+    }
+
+    .modal-overlay {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background-color: rgba(0, 0, 0, 0.5);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      z-index: 10000;
+      opacity: 0;
+      visibility: hidden;
+      transition: all 0.3s ease;
+    }
+
+    .modal-overlay.active {
+      opacity: 1;
+      visibility: visible;
+    }
+
+    .modal {
+      background: var(--card-bg);
+      padding: 2rem;
+      border-radius: var(--border-radius);
+      box-shadow: var(--shadow);
+      max-width: 400px;
+      width: 90%;
+      text-align: center;
+      transform: translateY(-20px);
+      transition: transform 0.3s ease;
+    }
+
+    .modal-overlay.active .modal {
+      transform: translateY(0);
+    }
+
+    .modal-icon {
+      font-size: 3rem;
+      margin-bottom: 1rem;
+      color: var(--danger-color);
+    }
+
+    .modal-title {
+      font-size: 1.5rem;
+      margin-bottom: 1rem;
+      color: var(--text-color);
+    }
+
+    .modal-message {
+      margin-bottom: 1.5rem;
+      color: var(--text-color);
+      line-height: 1.5;
+    }
+
+    .modal-btn {
+      background-color: var(--primary-color);
+      color: white;
+      border: none;
+      padding: 0.75rem 1.5rem;
+      border-radius: var(--border-radius);
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.3s ease;
+    }
+
+    .modal-btn:hover {
+      background-color: #0056b3;
+      transform: translateY(-2px);
+    }
+
+    @media (max-width: 360px) {
+      .container {
+        width: 95%;
+        padding: 0 0.5rem;
+      }
+      
+      .section {
+        padding: 1.25rem;
+      }
+      
+      .btn {
+        min-height: 45px;
+        padding: 0.875rem;
+      }
+      
+      .modal {
+        padding: 1.5rem;
+      }
+    }
+  </style>
+</head>
+<body>
+
+<!-- Preloader Otimizado -->
+<div id="preloader">
+  <div class="preloader-logo">Agendamento+</div>
+  <div class="preloader-text">Carregando sistema...</div>
+</div>
+
+<!-- Modal de Alerta -->
+<div class="modal-overlay" id="loginAlertModal">
+  <div class="modal">
+    <div class="modal-icon">⚠️</div>
+    <h2 class="modal-title">Acesso Restrito</h2>
+    <p class="modal-message">Faça login primeiro para acessar o sistema...</p>
+    <button class="modal-btn" id="closeModalBtn">Entendi</button>
+  </div>
+</div>
+
+<header>
+  <div class="container header-content">
+    <a href="index.html" class="logo">
+      Agendamento+
+    </a>
+    <button id="themeToggle" class="theme-toggle" aria-label="Alternar tema">
+      Tema Escuro
+    </button>
+  </div>
+</header>
+
+<main class="main-content">
+  <div class="container">
+    <section class="section">
+      <h1 class="section-title">Acessar Sistema</h1>
+      <form id="loginForm">
+        <div class="form-group">
+          <label for="login" class="form-label"> Usuário ou E-mail</label>
+          <input type="text" id="login" class="form-control" 
+                 placeholder="Digite seu usuário ou e-mail" required>
+        </div>
+
+        <div class="form-group">
+          <label for="senha" class="form-label"> Senha</label>
+          <input type="password" id="senha" class="form-control" 
+                 placeholder="Digite sua senha" required>
+        </div>
+        
+        <button type="submit" class="btn">
+          Entrar no Sistema
+        </button>
+      </form>
+      
+      <div class="register-link">
+        <p>Não tem conta? <a href="cadastro.html">Cadastre-se aqui</a></p>
+      </div>
+    </section>
+  </div>
+</main>
+
+<footer class="footer">
+  <div class="container">
+    <div class="footer-content">
+      <div class="footer-brand">
+        <a href="#" class="logo">Agendamento+</a>
+        <p>Sistema de Agendamento Online</p>
+      </div>
+      
+      <nav class="footer-nav" aria-label="Navegação secundária">
+        <a href="dashboard.html" class="nav-link footer-link">Dashboard</a>
+        <a href="serviços.html" class="nav-link footer-link">Serviços</a>
+        <a href="agendamento.html" class="nav-link footer-link">Agendamentos</a>
+      </nav>
+
+      <div class="footer-social">
+        <a href="https://www.instagram.com/pauloryantomaz/" target="_blank" 
+           aria-label="Instagram" class="footer-link">Instagram</a>
+        <a href="https://wa.me/5561985825956" target="_blank" 
+           aria-label="WhatsApp" class="footer-link">WhatsApp</a>
+      </div>
+    </div>
+    
+    <div class="footer-copy">
+      <p>&copy; 2025 Agendamento+. Todos os direitos reservados.</p>
+    </div>
+  </div>
+</footer>
+
+<script>
+  // =====================
+  // LOGIN COM EMAIL OU USERNAME - CORRIGIDO
+  // =====================
+  document.getElementById("loginForm").addEventListener("submit", function(event) {
+    event.preventDefault();
+    const login = document.getElementById("login").value.trim().toLowerCase();
+    const senha = document.getElementById("senha").value;
+
+    // Buscar usuários cadastrados no localStorage
+    const usuarios = JSON.parse(localStorage.getItem('usuarios')) || [];
+    
+    // Verificar se existe usuário com este email OU username
+    const usuario = usuarios.find(u => 
+      (u.email === login || u.username === login) && u.senha === senha
+    );
+
+    // Conta demo padrão (senac/123) para testes
+    const isDemoAccount = (login === 'senac' && senha === '123');
+
+    if(usuario || isDemoAccount) {
+      // Feedback visual antes do redirecionamento
+      const btn = this.querySelector('.btn');
+      const originalText = btn.innerHTML;
+      btn.innerHTML = 'Acessando...';
+      btn.style.backgroundColor = 'var(--success-color)';
+      
+      // Salvar status de login
+      localStorage.setItem('isLoggedIn', 'true');
+      
+      // Se for um usuário cadastrado, salvar dados
+      if (usuario) {
+        localStorage.setItem('currentUser', JSON.stringify(usuario));
+      } else {
+        // Para conta demo, criar dados básicos
+        localStorage.setItem('currentUser', JSON.stringify({
+          nome: 'Usuário Demo',
+          username: 'senac',
+          email: 'demo@senac.com'
+        }));
+      }
+      
+      setTimeout(() => {
+        window.location.href = "dashboard.html";
+      }, 1000);
+    } else {
+      // Feedback de erro
+      const btn = this.querySelector('.btn');
+      const originalText = btn.innerHTML;
+      btn.innerHTML = 'Credenciais inválidas!';
+      btn.style.backgroundColor = 'var(--danger-color)';
+      
+      setTimeout(() => {
+        btn.innerHTML = originalText;
+        btn.style.backgroundColor = '';
+      }, 2000);
+    }
+  });
+
+  // =====================
+  // TEMA CLARO / ESCURO
+  // =====================
+  const themeToggle = document.getElementById("themeToggle");
+  const currentTheme = localStorage.getItem("theme") || "light";
+  
+  // Aplicar tema salvo
+  document.documentElement.setAttribute("data-theme", currentTheme);
+  updateButtonText();
+
+  themeToggle.addEventListener("click", () => {
+    const newTheme = document.documentElement.getAttribute("data-theme") === "light" ? "dark" : "light";
+    document.documentElement.setAttribute("data-theme", newTheme);
+    localStorage.setItem("theme", newTheme);
+    updateButtonText();
+  });
+
+  function updateButtonText() {
+    const theme = document.documentElement.getAttribute("data-theme");
+    themeToggle.textContent = theme === "light" ? "Tema Escuro" : "Tema Claro";
+    themeToggle.setAttribute('aria-label', 
+      theme === "light" ? "Mudar para tema escuro" : "Mudar para tema claro");
+  }
+
+  // =====================
+  // PRELOADER
+  // =====================
+  window.addEventListener("load", () => {
+    const preloader = document.getElementById("preloader");
+    
+    setTimeout(() => {
+      preloader.classList.add("hidden");
+      setTimeout(() => {
+        preloader.remove();
+      }, 300);
+    }, 1500);
+  });
+
+  // =====================
+  // PROTEÇÃO DE NAVEGAÇÃO
+  // =====================
+  document.addEventListener('DOMContentLoaded', function() {
+    const footerLinks = document.querySelectorAll('.footer-link');
+    const loginAlertModal = document.getElementById('loginAlertModal');
+    const closeModalBtn = document.getElementById('closeModalBtn');
+    
+    // Verificar se o usuário está logado
+    function isUserLoggedIn() {
+      return localStorage.getItem('isLoggedIn') === 'true';
+    }
+    
+    // Função para mostrar o modal
+    function showLoginAlert() {
+      loginAlertModal.classList.add('active');
+      closeModalBtn.focus();
+    }
+    
+    // Função para fechar o modal
+    function closeLoginAlert() {
+      loginAlertModal.classList.remove('active');
+    }
+    
+    // Adicionar evento de clique para links do footer
+    footerLinks.forEach(link => {
+      link.addEventListener('click', function(e) {
+        // Permitir links externos
+        if (this.href.includes('instagram.com') || this.href.includes('wa.me')) {
+          return;
+        }
+        
+        // Verificar se o usuário não está logado
+        if (!isUserLoggedIn()) {
+          e.preventDefault();
+          showLoginAlert();
+        }
+      });
+    });
+    
+    // Fechar modal com botão
+    closeModalBtn.addEventListener('click', closeLoginAlert);
+    
+    // Fechar modal clicando fora
+    loginAlertModal.addEventListener('click', function(e) {
+      if (e.target === loginAlertModal) {
+        closeLoginAlert();
+      }
+    });
+    
+    // Fechar modal com tecla ESC
+    document.addEventListener('keydown', function(e) {
+      if (e.key === 'Escape' && loginAlertModal.classList.contains('active')) {
+        closeLoginAlert();
+      }
+    });
+  });
+
+  // Foco no campo de login ao carregar
+  window.addEventListener('load', function() {
+    setTimeout(() => {
+      const loginField = document.getElementById('login');
+      if (loginField) {
+        loginField.focus();
+      }
+    }, 500);
+  });
+
+  // Navegação por teclado no formulário
+  document.addEventListener('keydown', function(e) {
+    if (e.key === 'Enter' && e.target.type !== 'submit') {
+      const form = document.getElementById('loginForm');
+      const inputs = Array.from(form.querySelectorAll('input'));
+      const currentIndex = inputs.indexOf(e.target);
+      
+      if (currentIndex < inputs.length - 1) {
+        e.preventDefault();
+        inputs[currentIndex + 1].focus();
+      }
+    }
+  });
+
+  console.log('Sistema de Login carregado com sucesso!');
+  // Função para mostrar notificações (adicionar ao index.html também)
+function mostrarNotificacao(mensagem, tipo = 'info') {
+  // Remove notificação anterior se existir
+  const notificacaoAnterior = document.querySelector('.floating-notification');
+  if (notificacaoAnterior) {
+    notificacaoAnterior.remove();
+  }
+  
+  const notification = document.createElement('div');
+  notification.className = `floating-notification ${tipo}`;
+  notification.textContent = mensagem;
+  
+  document.body.appendChild(notification);
+  
+  setTimeout(() => {
+    notification.style.animation = 'slideOutRight 0.3s ease';
+    setTimeout(() => notification.remove(), 300);
+  }, 3000);
+}
+</script>
+</body>
+</html>
